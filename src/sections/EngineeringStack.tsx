@@ -5,7 +5,7 @@ import { TechTag } from '../components/TechTag';
 import { LayeredSurface } from '../components/ui/LayeredSurface';
 import { Tag } from '../components/ui/Tag';
 import { skills, skillCategories } from '../data/skills';
-import { projects } from '../data/projects';
+import { deployedWork, projects } from '../data/projects';
 
 export function EngineeringStack() {
   const [activeTech, setActiveTech] = useState<string | null>(null);
@@ -54,7 +54,7 @@ export function EngineeringStack() {
             <div className="mt-3 flex flex-wrap gap-2">
               {activeTech && linkedProjectIds.length > 0 ? (
                 linkedProjectIds.map((id) => {
-                  const project = projects.find((p) => p.id === id);
+                  const project = [...projects, ...deployedWork].find((p) => p.id === id);
                   if (!project) return null;
                   return (
                     <Tag key={id} tone="surface" className="tag--lg">

@@ -64,8 +64,28 @@ export interface ProjectEvidence {
     layer: string;
     items: string[];
   }[];
-  /** Where the facts on the page come from. */
-  source: {
+  /** Optional layered architecture breakdown for systems projects. */
+  architecture?: {
+    layer: string;
+    desc: string;
+  }[];
+  /** Optional end-to-end data/control flows for architecture visualization. */
+  flows?: {
+    title: string;
+    steps: string[];
+  }[];
+  /** Optional language implementation status breakdown. */
+  languageStatus?: {
+    language: string;
+    status: string;
+  }[];
+  /** Optional external resource links (e.g. model/language spaces). */
+  resources?: {
+    label: string;
+    url: string;
+  }[];
+  /** Where the facts on the page come from (when public). */
+  source?: {
     label: string;
     url: string;
   };
@@ -91,6 +111,12 @@ export interface ExperienceItem {
   technologies: string[];
   /** Programme or event the role was part of. */
   programme?: string;
+  /** Event or tenure dates. */
+  period?: string;
+  /** City / country where the work took place. */
+  location?: string;
+  /** Organiser, partnership, or selection context. */
+  meta?: string;
   /** The product worked on, linked to its real deployment. */
   project?: {
     name: string;

@@ -29,6 +29,20 @@ export const education: EducationItem[] = [
  */
 export const credentials: Credential[] = [
   {
+    issuer: 'University for Development Studies · School of Business',
+    title: 'Northern Ghana Innovation Hackathon 2026',
+    type: 'Certificate of Participation · Climate-Smart Agriculture and Food Systems',
+    date: 'December 2, 2026',
+    dateISO: '2026-12-02',
+    program: 'EU–Ghana Pact for Skills · UNCDF · Team: Kelnode Labs',
+    image: {
+      src: '/images/credentials/uds-northern-ghana-hackathon-2026.jpg',
+      alt: 'University for Development Studies School of Business Certificate of Participation presented to Joshua Winyelsum Akum for participating in the Northern Ghana Innovation Hackathon 2026 (30 November to 2 December 2026), Team Kelnode Labs, Climate-Smart Agriculture and Food Systems track, organised as part of the EU–Ghana Pact for Skills and UNCDF',
+      width: 2400,
+      height: 1732,
+    },
+  },
+  {
     issuer: 'HackerRank',
     title: 'Frontend Developer (React)',
     type: 'Certificate of Accomplishment · Role certification',

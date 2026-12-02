@@ -20,9 +20,15 @@ export function ExperienceCard({ item, index }: ExperienceCardProps) {
           <h3 className="text-title font-bold text-ink">{item.company}</h3>
           {item.programme && <p className="mt-1 text-small text-ink-muted">{item.programme}</p>}
           <p className="mt-1 text-small font-medium text-accent">{item.role}</p>
+          {(item.period || item.location) && (
+            <p className="mt-2 text-caption text-ink-muted">
+              {[item.period, item.location].filter(Boolean).join(' · ')}
+            </p>
+          )}
         </div>
         <div>
           <p className="max-w-2xl text-body text-ink-soft">{item.description}</p>
+          {item.meta && <p className="mt-2 text-small text-ink-muted">{item.meta}</p>}
           {item.technologies.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-1.5">
               {item.technologies.map((tech) => (

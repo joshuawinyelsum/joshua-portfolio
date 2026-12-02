@@ -120,6 +120,24 @@ export const projects: Project[] = [
  */
 export const deployedWork: Project[] = [
   {
+    id: 'folium',
+    number: '06',
+    title: 'Folium',
+    subtitle: 'AI-Assisted Crop Screening & Smart Water Intelligence Platform',
+    category: 'KELNODE LABS · NORTHERN GHANA INNOVATION HACKATHON 2026',
+    description:
+      'An agricultural intelligence prototype built by KelNode Labs to help smallholder farmers in Northern Ghana make practical crop-health and irrigation decisions through an installable PWA, FAO-56 water modeling, AI-assisted tomato leaf screening, and a simulated ESP32 irrigation controller.',
+    summary:
+      'AI-assisted tomato leaf screening, FAO-56 water intelligence, and simulated ESP32 irrigation control for smallholder farmers.',
+    technologies: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'PyTorch', 'FAO-56', 'ESP32 (Wokwi)'],
+    cta: 'View Project Evidence',
+    ctaLink: '/case-study/folium',
+    status: 'LIVE',
+    featured: true,
+    liveUrl: 'https://folium-mu.vercel.app',
+    isPrivateRepo: true,
+  },
+  {
     id: 'mabia-ai',
     number: '05',
     title: 'MABIA AI',
