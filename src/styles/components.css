@@ -1304,16 +1304,6 @@ textarea.field__control {
   }
 }
 
-/* Used by the terminal preview's staged lines. */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* Reduced motion: hover travel is already gated above; drop the remaining
    transitions and show revealed content immediately. */
 @media (prefers-reduced-motion: reduce) {

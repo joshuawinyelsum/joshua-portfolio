@@ -223,46 +223,6 @@ async function runAudit() {
         console.log(`  ${failMsg}`);
       }
     }
-
-    // Also test CommandCenter terminal modal when launched on mobile!
-    if (vp.width <= 430) {
-      totalTests++;
-      await cdp.eval(`(() => {
-        // Press Ctrl+K to open CommandCenter
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
-      })()`);
-      await new Promise((r) => setTimeout(r, 300));
-
-      const modalData = await cdp.eval(`(() => {
-        const dialog = document.querySelector('dialog');
-        if (!dialog) return { found: false };
-        const rect = dialog.getBoundingClientRect();
-        const inner = dialog.querySelector('div[role="document"]');
-        const innerRect = inner ? inner.getBoundingClientRect() : null;
-        return {
-          found: true,
-          isOpen: dialog.classList.contains('flex'),
-          dialogWidth: rect.width,
-          innerWidth: innerRect ? innerRect.width : 0,
-          windowWidth: window.innerWidth,
-          overflow: innerRect ? innerRect.width > window.innerWidth : false
-        };
-      })()`);
-
-      if (modalData.found && !modalData.overflow) {
-        passedTests++;
-        console.log(`  [PASS] CommandCenter Modal (width <= ${vp.width}px): Fits viewport cleanly (dialog=${Math.round(modalData.innerWidth)}px <= window=${modalData.windowWidth}px)`);
-      } else {
-        const failMsg = `[FAIL] CommandCenter Modal overflow on ${vp.name}`;
-        failures.push(failMsg);
-        console.log(`  ${failMsg}`);
-      }
-
-      // Close modal
-      await cdp.eval(`(() => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-      })()`);
-    }
   }
 
   console.log(`\n=== AUDIT RESULTS: ${passedTests}/${totalTests} TESTS PASSED ===\n`);

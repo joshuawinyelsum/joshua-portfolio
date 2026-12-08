@@ -12,7 +12,7 @@ interface ProjectPreviewProps {
 /**
  * Layered presentation from the featured-project reference: a lavender sheet
  * up and to the left, a cream sheet down and to the right, content on top.
- * Used for project screenshots and the hero terminal.
+ * Used for project screenshots.
  */
 export function ProjectPreview({ children, interactive = false, follow = false, className = '' }: ProjectPreviewProps) {
   const classes = ['stack', interactive ? 'stack--interactive' : '', follow ? 'stack--follow' : '', className]

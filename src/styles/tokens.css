@@ -4,7 +4,6 @@
  * Tailwind reads these through tailwind.config.js and the component layer in
  * components.css consumes them directly. Nothing else in the codebase should
  * hard-code a colour, radius, shadow, layer offset or motion value.
- * (The terminal keeps its own scoped palette by design.)
  */
 
 :root {
@@ -163,7 +162,7 @@
 
 /*
  * Dark theme. The site is light by default; this palette only applies when a
- * visitor switches themes with the toggle or the terminal `theme` command.
+ * visitor switches themes with the toggle.
  * Brand layer colours stay the same in both themes.
  */
 .dark {

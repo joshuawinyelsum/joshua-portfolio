@@ -1,7 +1,5 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useState } from 'react';
-import { TerminalPreview } from '../components/TerminalPreview';
-import { ProjectPreview } from '../components/projects/ProjectPreview';
 import { Button } from '../components/ui/Button';
 
 export function Hero() {
@@ -20,9 +18,9 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative section-padding pb-16 pt-32 lg:flex lg:min-h-screen lg:items-center lg:pb-20 lg:pt-28">
-      <div className="container-content grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12">
+      <div className="container-content">
         {/* Identity */}
-        <div className="flex flex-col items-start">
+        <div className="flex max-w-3xl flex-col items-start">
           <div {...enter(0)}>
             <p className="eyebrow">Computer Science · UDS Ghana</p>
           </div>
@@ -62,13 +60,6 @@ export function Hero() {
               </Button>
             </div>
           </div>
-        </div>
-
-        {/* Interactive terminal, presented on the layered preview sheets */}
-        <div {...enter(560)}>
-          <ProjectPreview interactive className="mx-auto max-w-md lg:ml-auto lg:mr-[var(--layer-offset-lg)]">
-            <TerminalPreview />
-          </ProjectPreview>
         </div>
       </div>
     </section>
