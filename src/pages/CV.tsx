@@ -15,7 +15,7 @@ export function CV() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Joshua Winyelsum | Curriculum Vitae | Software & Systems Engineer';
+    document.title = 'Joshua Winyelsum | Curriculum Vitae | Software Engineer & Computer Vision Researcher';
   }, []);
 
   const handlePrint = () => {
@@ -66,10 +66,10 @@ export function CV() {
                   JOSHUA WINYELSUM
                 </h1>
                 <p className="text-sm sm:text-base font-semibold tracking-wide text-accent mt-1 print:text-black">
-                  Software & Systems Engineer
+                  Software Engineer &amp; Independent Computer Vision Researcher
                 </p>
                 <p className="text-xs font-mono uppercase tracking-widest text-ink-muted mt-0.5">
-                  Backend Architecture · Relational Databases · Offline-First Systems · Data Pipelines
+                  Computer Vision · Robust Visual Perception · Machine Learning · Backend Systems · Edge AI
                 </p>
               </div>
 
@@ -134,7 +134,7 @@ export function CV() {
               </h2>
             </div>
             <p className="text-[14px] sm:text-[14.5px] leading-relaxed text-ink-soft text-pretty font-normal">
-              Software and systems engineer and Computer Science student at the University for Development Studies with demonstrated experience architecting full-stack web applications, relational schemas, offline-first data platforms, and regulatory data extraction pipelines. Engineering focus centers on building resilient backends with Next.js, FastAPI, and PostgreSQL; establishing relational consistency through Prisma and SQLAlchemy; ensuring local durability with IndexedDB; and enforcing system constraints through comprehensive automated test suites (Vitest, Pytest, Playwright).
+              Software engineer and independent computer vision researcher, studying for a BSc in Computer Science at the University for Development Studies. I build backend systems, offline-first applications and data pipelines with FastAPI, Next.js and PostgreSQL, including a live production platform, and test them with Pytest, Vitest and Playwright. My research direction is robust visual perception: computer vision that stays dependable with ordinary phone cameras, uncontrolled light, limited data and limited compute. Current work includes controlled robustness experiments on a tomato-leaf classifier (PyTorch, timm) and examination-sheet reading from phone photographs (OpenCV).
             </p>
           </section>
 
@@ -161,19 +161,28 @@ export function CV() {
 
               <div className="space-y-1 pb-2 border-b border-line/5 md:border-b-0">
                 <span className="font-mono font-bold text-[11px] text-ink uppercase tracking-wider block print:text-black">
-                  Backend & Systems Architecture
+                  Backend & Application Engineering
                 </span>
                 <p className="text-ink-soft leading-relaxed">
-                  Next.js (App Router), FastAPI, Node.js, REST APIs, Role-Based Access Control (RBAC), Webhooks & HMAC Verification
+                  FastAPI, Next.js (App Router), Node.js, REST APIs, Role-Based Access Control, Celery & Redis, Webhooks & HMAC Verification
                 </p>
               </div>
 
               <div className="space-y-1 pb-2 border-b border-line/5 md:border-b-0">
                 <span className="font-mono font-bold text-[11px] text-ink uppercase tracking-wider block print:text-black">
-                  Databases & Data Modeling
+                  Computer Vision & Machine Learning
                 </span>
                 <p className="text-ink-soft leading-relaxed">
-                  PostgreSQL, Prisma ORM, IndexedDB (Dexie), Relational Schema Design, Foreign Key Constraints, Transactional Integrity
+                  PyTorch & torchvision, timm, Transfer Learning (EfficientNet-B0), OpenCV & NumPy, Tesseract OCR, Calibration, Abstention & Out-of-Distribution Evaluation
+                </p>
+              </div>
+
+              <div className="space-y-1 pb-2 border-b border-line/5 md:border-b-0">
+                <span className="font-mono font-bold text-[11px] text-ink uppercase tracking-wider block print:text-black">
+                  Data Engineering & Storage
+                </span>
+                <p className="text-ink-soft leading-relaxed">
+                  PostgreSQL, SQLAlchemy & Alembic, Prisma ORM, IndexedDB (Dexie), Relational Schema Design, PyMuPDF Extraction, Data Provenance
                 </p>
               </div>
 
@@ -182,25 +191,25 @@ export function CV() {
                   Frontend Engineering
                 </span>
                 <p className="text-ink-soft leading-relaxed">
-                  React 18 / 19, Tailwind CSS, Leaflet GIS Mapping, React Flow (Knowledge Graphs), Accessible Responsive UI
+                  React 18 / 19, PWA & Web Push, Tailwind CSS, React Flow, Vite, Accessible Responsive UI
                 </p>
               </div>
 
               <div className="space-y-1">
                 <span className="font-mono font-bold text-[11px] text-ink uppercase tracking-wider block print:text-black">
-                  Software Engineering Practices
+                  Geospatial & Edge Systems
                 </span>
                 <p className="text-ink-soft leading-relaxed">
-                  Offline-First Architecture, Bi-Directional Synchronization, Directed Acyclic Graph (DAG) Cycle Detection, Defensive Error Handling
+                  Leaflet & MapLibre GIS, GPS Accuracy Thresholds & Geofencing, ESP32 Firmware (Wokwi simulation), HTTPS Device Telemetry, FAO-56 Water Modelling
                 </p>
               </div>
 
               <div className="space-y-1">
                 <span className="font-mono font-bold text-[11px] text-ink uppercase tracking-wider block print:text-black">
-                  Testing, Tooling & Infrastructure
+                  Systems, Infrastructure & Reliability
                 </span>
                 <p className="text-ink-soft leading-relaxed">
-                  Vitest, Pytest, Playwright (E2E), Docker, Linux / Shell, Git & GitHub, Vercel Blob Storage, Arkesel SMS Gateway
+                  Pytest, Vitest, Playwright (E2E), GitHub Actions CI, Docker, Vercel, Railway, Supabase, Linux / Shell, Git & GitHub
                 </p>
               </div>
             </div>
@@ -271,7 +280,7 @@ export function CV() {
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
                 <span><strong>Stack:</strong> Next.js App Router, TypeScript, PostgreSQL, Prisma ORM, NextAuth.js, Paystack, Arkesel SMS, Tailwind CSS</span>
                 <span>•</span>
-                <span className="text-accent font-semibold print:text-black">Evidence: 9 automated security & integration tests passing in repository</span>
+                <span className="text-accent font-semibold print:text-black">Evidence: 167 automated security & integration test cases across 9 test files</span>
               </div>
             </div>
 
@@ -283,7 +292,7 @@ export function CV() {
                     Community Field Survey System (CFSS): Offline-First GIS Survey Platform
                   </h3>
                   <p className="text-xs font-semibold text-accent print:text-black">
-                    Role: Systems & Architecture Lead | Offline-First Engineering
+                    Role: Builder & Engineering Contributor | Offline-First Engineering
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
@@ -324,7 +333,107 @@ export function CV() {
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
                 <span><strong>Stack:</strong> FastAPI (Python 3.12), Next.js, PostgreSQL, TypeScript, Dexie (IndexedDB), Leaflet GIS, Docker</span>
                 <span>•</span>
-                <span className="text-accent font-semibold print:text-black">Evidence: 50+ backend automated test suites & Playwright E2E recovery test suite</span>
+                <span className="text-accent font-semibold print:text-black">Evidence: 695 backend test functions across 98 pytest files · 25 Playwright E2E specifications</span>
+              </div>
+            </div>
+
+            {/* Folium */}
+            <div className="cv-entry space-y-2.5 pl-0 sm:pl-3 border-l-2 border-lavender print:border-black">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h3 className="text-base font-bold text-ink print:text-black">
+                    Folium: AI-Assisted Crop Screening & Water Intelligence
+                  </h3>
+                  <p className="text-xs font-semibold text-accent print:text-black">
+                    Role: Product / Tech Lead, KelNode Labs (team of five) | Computer Vision & Systems Integration
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                  <span className="tag tag--status tag--lavender">
+                    PUBLIC PROTOTYPE
+                  </span>
+                  <Link to="/case-study/folium" className="inline-flex items-center gap-1 text-ink-muted hover:text-ink print:hidden">
+                    <span>Project Evidence</span>
+                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+
+              <p className="text-[13.5px] text-ink-soft leading-relaxed">
+                <span className="font-semibold text-ink print:text-black">Problem & Scope: </span>
+                Crop-health and irrigation guidance for smallholder farmers in Northern Ghana that works with limited connectivity and says plainly when it does not know. Built at the Northern Ghana Innovation Hackathon 2026.
+              </p>
+
+              <div className="text-[13px] text-ink-soft leading-relaxed space-y-1">
+                <p>
+                  <span className="font-semibold text-ink print:text-black">Key Engineering Decisions: </span>
+                </p>
+                <ul className="list-disc pl-4 space-y-0.5 text-ink-soft">
+                  <li>
+                    <strong className="text-ink-soft">Screening, Not Diagnosis:</strong> Leaf checks pass image-quality, framing, familiarity and 0.75 confidence gates before any result is shown; otherwise Folium asks for a better photo or abstains.
+                  </li>
+                  <li>
+                    <strong className="text-ink-soft">Transfer Learning on Field Photos:</strong> Production leaf model fine-tuned from EfficientNet-B0 on Ghanaian tomato photographs (CCMT), with held-out and out-of-distribution evaluation.
+                  </li>
+                  <li>
+                    <strong className="text-ink-soft">Controlled Robustness Experiments:</strong> Single-variable augmentation experiments with pre-registered decision rules, testing robustness to colour and lighting shifts.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
+                <span><strong>Stack:</strong> React PWA, TypeScript, FastAPI, PostgreSQL, PyTorch, timm, FAO-56, ESP32 (Wokwi simulation)</span>
+                <span>•</span>
+                <span className="text-accent font-semibold print:text-black">Limits: not evaluated with farmers in the field; irrigation controller simulated</span>
+              </div>
+            </div>
+
+            {/* Notant */}
+            <div className="cv-entry space-y-2.5 pl-0 sm:pl-3 border-l-2 border-lavender print:border-black">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h3 className="text-base font-bold text-ink print:text-black">
+                    Notant: Examination Marking from Phone Photographs
+                  </h3>
+                  <p className="text-xs font-semibold text-accent print:text-black">
+                    Role: Lead Engineer | Computer Vision & Backend Engineering
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                  <span className="tag tag--status tag--lavender">
+                    IN PROGRESS
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-[13.5px] text-ink-soft leading-relaxed">
+                <span className="font-semibold text-ink print:text-black">Problem & Scope: </span>
+                Automated marking usually needs special answer sheets and scanners. Notant reads answer sheets and question papers photographed on ordinary phones, and manages hand marking of written scripts, for lecturers and examiners in Ghana.
+              </p>
+
+              <div className="text-[13px] text-ink-soft leading-relaxed space-y-1">
+                <p>
+                  <span className="font-semibold text-ink print:text-black">Key Engineering Decisions: </span>
+                </p>
+                <ul className="list-disc pl-4 space-y-0.5 text-ink-soft">
+                  <li>
+                    <strong className="text-ink-soft">Uncertainty Goes to a Person:</strong> The OpenCV reading engine reports each mark as shaded, empty or uncertain, never chooses between two marks, and routes every doubtful reading to human review.
+                  </li>
+                  <li>
+                    <strong className="text-ink-soft">Ordinary Phone Capture:</strong> Pages are found, flattened to their real proportions and checked for blur, light and glare before reading.
+                  </li>
+                  <li>
+                    <strong className="text-ink-soft">Auditable Marking:</strong> Reading is separate from versioned answer keys, and corrections are audited.
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
+                <span><strong>Stack:</strong> Python, FastAPI, OpenCV, Celery & Redis, PostgreSQL, Alembic, Next.js PWA, Playwright</span>
+                <span>•</span>
+                <span className="text-accent font-semibold print:text-black">Evidence: 252 backend & 16 E2E tests passing; accuracy measured on synthetic photos only</span>
               </div>
             </div>
 
@@ -377,7 +486,7 @@ export function CV() {
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
                 <span><strong>Stack:</strong> Next.js 15, React 19, TypeScript, PostgreSQL, Prisma ORM, Vitest, React Flow, Tailwind CSS</span>
                 <span>•</span>
-                <span className="text-accent font-semibold print:text-black">Evidence: 18 unit tests in Vitest covering scheduling formulas & graph cycle detection</span>
+                <span className="text-accent font-semibold print:text-black">Evidence: Vitest unit tests covering scheduling formulas & graph cycle detection</span>
               </div>
             </div>
 
@@ -428,7 +537,7 @@ export function CV() {
               </div>
 
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
-                <span><strong>Stack:</strong> Python 3, Pandas, Pytest, PDF Coordinate Parser, Tesseract OCR, Scientific Schema Harmonization</span>
+                <span><strong>Stack:</strong> Python 3, PyMuPDF, Pytest, Coordinate-Based Table Parsing, Tesseract OCR, Schema Harmonization</span>
                 <span>•</span>
                 <span className="text-accent font-semibold print:text-black">Evidence: Automated Pytest validation suite enforcing schema rules & LOD limits</span>
               </div>
@@ -442,16 +551,18 @@ export function CV() {
             <div className="flex items-baseline gap-3 border-b border-line/10 pb-1.5 print:border-black">
               <span className="text-[11px] font-mono font-bold tracking-widest text-ink-muted">04 /</span>
               <h2 className="text-xs font-bold tracking-[0.2em] uppercase text-ink print:text-black">
-                Research & Data Systems Investigation
+                Research Direction: Robust Visual Perception
               </h2>
             </div>
             <p className="text-xs text-ink-muted font-mono">
-              Independent technical investigation distinguished from production software applications:
+              Independent research, separate from production software. Each topic shows its stage; there are no publications yet.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {researchAreas.map((area) => (
                 <div key={area.title} className="rounded-control bg-sunken p-3 print:bg-transparent print:p-0">
-                  <h3 className="font-bold text-ink mb-1 print:text-black">{area.title}</h3>
+                  <h3 className="font-bold text-ink mb-1 print:text-black">
+                    {area.title} <span className="font-mono text-[10px] font-semibold uppercase text-accent">· {area.stage}</span>
+                  </h3>
                   <p className="text-ink-soft leading-relaxed text-[11.5px]">{area.description}</p>
                 </div>
               ))}
@@ -630,7 +741,7 @@ export function CV() {
           <section className="cv-entry pt-4 border-t border-line/10 print:border-black text-xs font-mono text-ink-soft space-y-1">
             <span className="text-[10px] uppercase font-bold text-ink-muted block">Engineering Focus & Technical Interests</span>
             <p className="text-ink-soft leading-relaxed font-sans text-xs">
-              Backend Systems Architecture · Relational Database Internals & Query Optimization · Offline-First Synchronization Algorithms · Data Pipeline Extraction & Schema Canonicalization · Applied Machine Learning Systems.
+              Robust Visual Perception · Computer Vision under Uncontrolled Capture · Document Understanding · Agricultural Visual Intelligence · Dataset Quality & Evaluation · Edge AI · Backend & Offline-First Systems.
             </p>
           </section>
 

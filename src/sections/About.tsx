@@ -14,27 +14,29 @@ export function About() {
           <div className="space-y-5">
             <ScrollReveal>
               <p className="text-title font-semibold text-ink md:text-xl md:leading-relaxed">
-                I'm Joshua Winyelsum, a Computer Science student at the University for Development Studies and a software engineer focused on backend systems, database architecture, and data pipelines.
+                I'm Joshua Winyelsum, a software engineer and independent computer vision researcher, and a BSc
+                Computer Science student at the University for Development Studies in Ghana.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={80}>
               <p className="text-body text-ink-soft">
-                My engineering focus centers on building resilient application architectures with FastAPI, Next.js, and PostgreSQL, designing clean relational schemas with Prisma and SQLAlchemy, and ensuring offline reliability with client-side persistence like IndexedDB.
+                I build the systems intelligent features depend on: APIs, relational data models, offline-first
+                clients and the tests that hold them together. That work includes a production platform with verified
+                payments and private applicant records, and an offline field-survey system tested against PostgreSQL.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={140}>
               <p className="text-body text-ink-soft">
-                I treat software development as an evidence-driven discipline: architectures must be supported by automated test suites, defensive error handling, and defensible performance constraints rather than unsubstantiated claims.
+                What I investigate is visual perception outside the lab. The photos that matter in my work are taken
+                in fields and classrooms, on ordinary phones and in uneven light. In Folium I run controlled
+                experiments on how a leaf classifier copes with colour and lighting shifts; in Notant I build reading
+                of examination sheets from phone photographs that hands every uncertain mark to a person.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={200}>
               <p className="text-body text-ink-soft">
-                Alongside application engineering, I conduct data systems research, investigating fragmented regulatory datasets, extraction pipelines, and canonical schema harmonization, especially within real-world environments like Ghana's agricultural-chemical sector.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={260}>
-              <p className="text-body text-ink-soft">
-                Currently pursuing my BSc in Computer Science at UDS, I continuously bridge academic foundations in systems analysis, database theory, and data structures with practical production engineering.
+                The two halves need each other. A model is only useful inside a system that measures it, knows when to
+                abstain and keeps working without a connection, and that system is an engineering problem.
               </p>
             </ScrollReveal>
           </div>
@@ -46,6 +48,7 @@ export function About() {
                 <MetadataItem onInverse label="From" value="Bawku, Upper East Region, Ghana" />
                 <MetadataItem onInverse label="Currently" value="Tamale, Ghana" />
                 <MetadataItem onInverse label="Education" value="BSc Computer Science, UDS" />
+                <MetadataItem onInverse label="Research" value="Robust visual perception" />
                 <MetadataItem onInverse label="Languages" value="English · Kusaal" />
               </dl>
             </LayeredSurface>

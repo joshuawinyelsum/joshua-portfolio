@@ -35,18 +35,18 @@ export function Hero() {
 
           <div {...enter(200)}>
             <h2 className="mt-7 text-small font-semibold uppercase tracking-[0.12em] text-ink">
-              Software & Systems Engineer
+              Software Engineer &amp; Independent Computer Vision Researcher
               <span className="mt-1 block font-medium text-ink-muted">
-                Backend Architecture · Database Design · Data Systems
+                Computer Vision · Robust Visual Perception · Machine Learning · Backend Systems · Edge AI
               </span>
             </h2>
           </div>
 
           <div {...enter(320)}>
             <p className="mt-6 max-w-lg text-lead text-ink-soft">
-              Computer Science student and software engineer focusing on backend architectures, relational data
-              modeling, offline-first systems, and automated testing. Grounded in verifiable implementations,
-              measurable reliability, and clean systems engineering.
+              I build software systems and investigate how machines interpret the visual world: recognition that
+              holds up on ordinary phone cameras, in poor light, with limited data and unreliable connections, inside
+              systems that are tested and say when they are unsure.
             </p>
           </div>
 

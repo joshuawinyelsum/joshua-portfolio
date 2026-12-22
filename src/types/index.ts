@@ -17,6 +17,8 @@ export interface Project {
   cta: string;
   ctaLink: string;
   status: ProjectStatus;
+  /** Plain-words status shown on the tag, e.g. "Public prototype". */
+  statusLabel?: string;
   featured: boolean;
   liveUrl?: string;
   /** Public source repository. */
@@ -91,10 +93,20 @@ export interface ProjectEvidence {
   };
 }
 
+export interface SkillUse {
+  /** Project id from projects.ts. */
+  id: string;
+  /** What the technology did in that project. */
+  use: string;
+}
+
 export interface Skill {
   name: string;
   category: string;
-  linkedProjects: string[]; // project ids
+  /** How I have used it, in one or two sentences. */
+  summary: string;
+  /** Projects where it was used, with its responsibility in each. */
+  usedIn: SkillUse[];
 }
 
 export interface TimelineItem {
@@ -173,11 +185,23 @@ export interface BuildingProject {
   subtitle: string;
   description: string;
   status: ProjectStatus;
+  statusLabel?: string;
 }
+
+export type ResearchStage =
+  | 'Research interest'
+  | 'Problem exploration'
+  | 'Active investigation'
+  | 'Experimentation'
+  | 'Completed research'
+  | 'Publication';
 
 export interface ResearchArea {
   title: string;
   description: string;
+  stage: ResearchStage;
+  /** Where the work is happening, if anywhere yet. */
+  evidence?: string;
 }
 
 export interface ResearchSource {

@@ -12,10 +12,10 @@ export function Footer() {
               Joshua Winyelsum
             </h3>
             <p className="text-[11px] tracking-wider text-gray-500 dark:text-neutral-400 mb-2">
-              Software & Systems Engineer · Backend Architecture · Database Design · Data Systems
+              Software Engineer &amp; Independent Computer Vision Researcher · Computer Vision · Backend Systems
             </p>
             <p className="text-[11px] text-gray-600 dark:text-neutral-500 italic">
-              Building reliable systems. Modeling relational data. Verifying through automated tests.
+              Building software systems. Investigating how machines see. Measuring both.
             </p>
           </div>
 

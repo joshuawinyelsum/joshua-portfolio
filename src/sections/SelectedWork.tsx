@@ -5,7 +5,14 @@ import { getPreviewKind } from '../components/projects/ProjectScreen';
 import { deployedWork, projects } from '../data/projects';
 
 export function SelectedWork() {
-  const featuredProjects = [...projects, ...deployedWork].filter((p) => p.featured);
+  // Ordered by strength of evidence: production first, then intelligent
+  // systems, then the remaining engineering and research work.
+  const order = ['coach-prospers-world', 'folium', 'notant', 'cfss', 'mabia-ai', 'mastery-os', 'agrichem'];
+  const all = [...projects, ...deployedWork].filter((p) => p.featured);
+  const featuredProjects = [
+    ...order.flatMap((id) => all.filter((p) => p.id === id)),
+    ...all.filter((p) => !order.includes(p.id)),
+  ];
   const [lead, ...rest] = featuredProjects;
 
   // Projects with an authentic capture are shown in a browser window; the
@@ -18,8 +25,8 @@ export function SelectedWork() {
       <div className="container-content">
         <SectionHeader
           title="Selected Work"
-          subtitle="Production platforms, systems engineering, and data pipelines."
-          accent="data pipelines."
+          subtitle="Production systems, computer vision and the infrastructure between them."
+          accent="computer vision"
         />
 
         {lead && <FeaturedProject project={lead} />}

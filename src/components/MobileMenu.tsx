@@ -91,7 +91,7 @@ export function MobileMenu({ isOpen, onClose, navItems, onNavClick }: MobileMenu
       {/* Footer */}
       <div className="section-padding pb-6">
         <p className="text-caption tracking-wide text-ink-muted">
-          Software & Systems Engineer · Backend & Data Systems
+          Software Engineer &amp; Computer Vision Researcher
         </p>
       </div>
     </div>

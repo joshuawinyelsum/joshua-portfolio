@@ -17,15 +17,16 @@ export const projects: Project[] = [
       'Dual-tier storage isolating private applicant files',
       'Cryptographically verified Paystack donation webhooks',
       'Automated applicant SMS alerts & bulk broadcast messaging',
-      'Relational schema modeling with Prisma across 12 domains',
+      'Relational schema modeling with Prisma across 18 data models',
       'Structured SEO (Schema.org JSON-LD, dynamic sitemaps)',
-      'Automated integration & security test coverage',
+      '167 automated security and integration test cases across 9 test files',
       'Accessible, mobile-first responsive design',
     ],
     scaleStatement: 'Active in production at coachprospersworld.org with automated payment verification, applicant privacy vaulting, and multi-channel SMS notifications.',
     cta: 'Explore Case Study',
     ctaLink: '/case-study/coach-prospers-world',
     status: 'LIVE',
+    statusLabel: 'Live in production',
     featured: true,
     liveUrl: 'https://coachprospersworld.org',
     isPrivateRepo: true,
@@ -48,13 +49,14 @@ export const projects: Project[] = [
       'Role-based workflow isolation for Students, Field Coordinators, and Admins',
       'Automated PDF export generation for survey registries and rosters',
       'Defensive backend rate-limiting, connection budgeting, and TLS configuration',
-      'Over 50 automated backend integration and role isolation tests',
-      'Playwright end-to-end recovery test coverage for critical flows',
+      '695 backend test functions across 98 pytest files, including role isolation',
+      '25 Playwright end-to-end specifications for critical flows',
     ],
     scaleStatement: 'Architected and staged for institutional field operations, combining local IndexedDB draft persistence with backend role isolation and verified against PostgreSQL in staging.',
     cta: 'Explore Case Study',
     ctaLink: '/case-study/cfss',
     status: 'BUILT',
+    statusLabel: 'Built, not deployed',
     featured: true,
   },
   {
@@ -75,18 +77,50 @@ export const projects: Project[] = [
       'Failure diagnostics tracking specific retrieval bottlenecks to prerequisite roots',
       'Append-only review history with transactional schedule state updates',
       'Relational schema modeling with Prisma across courses, concepts, dependencies, and reviews',
-      '18 verified unit tests covering scheduling boundary values and DAG validation',
+      'Vitest unit tests covering scheduling boundary values and DAG validation',
       'Responsive interface with React Flow graph visualizations and keyboard shortcuts',
     ],
     scaleStatement: 'Engineered with strict type safety, transactional review persistence, and verified scheduling and cycle-detection unit test suites.',
     cta: 'Explore Case Study',
     ctaLink: '/case-study/mastery-os',
     status: 'BUILT',
+    statusLabel: 'Built, not deployed',
     featured: true,
   },
   {
+    id: 'notant',
+    number: '05',
+    title: 'Notant',
+    subtitle: 'Examination Marking from Phone Photographs',
+    category: 'COMPUTER VISION · DOCUMENT UNDERSTANDING',
+    description:
+      'An assessment system that reads examination answer sheets and question papers photographed on ordinary phones, and manages hand marking of written scripts. Pages are found, flattened and quality-checked, marks are read by deterministic image processing, and every uncertain reading goes to a person before results are published.',
+    summary: 'Reads examination sheets from ordinary phone photographs and sends every uncertain mark to a person.',
+    problem:
+      'Automated marking usually needs special answer sheets, pencils and scanners, so most examiners still mark by hand. Reading sheets from phone photographs is harder: light, angle, blur and faint marks vary, and a silent misreading changes a candidate’s result.',
+    system:
+      'A Next.js PWA paired with a FastAPI service, a Celery and Redis worker for reading, PostgreSQL with Alembic migrations, and an OpenCV image-processing engine that reports each mark as shaded, empty or uncertain.',
+    technologies: ['Python', 'FastAPI', 'OpenCV', 'Celery', 'PostgreSQL', 'Next.js', 'Playwright'],
+    capabilities: [
+      'Page detection and perspective flattening from phone photos, with blur, light and glare checks',
+      'Bubble reading that never chooses between two marks or completes a partial candidate number',
+      'Review of every uncertain reading on the uploaded photo, with audited corrections',
+      'Versioned answer keys, separate from reading, so thresholds and keys stay auditable',
+      'Question papers and marking schemes read from PDF text or OCR, then confirmed by a person',
+      '252 backend tests and 16 end-to-end tests passing in the latest recorded run',
+    ],
+    scaleStatement:
+      'Built and tested. Reading accuracy has been measured only on synthetic photographs; no accuracy on real examinations is claimed until hand-checked sheets are evaluated.',
+    cta: 'In development',
+    ctaLink: '',
+    status: 'IN PROGRESS',
+    featured: true,
+    isPrivateRepo: true,
+    hasCaseStudy: false,
+  },
+  {
     id: 'agrichem',
-    number: '04',
+    number: '06',
     title: 'AgriChem Data Research',
     subtitle: 'Ghana Cocoa Agricultural-Chemical Data Pipeline',
     category: 'DATA ENGINEERING & RESEARCH',
@@ -94,7 +128,7 @@ export const projects: Project[] = [
     summary: 'A reproducible data pipeline for pesticide-residue records in Ghana\'s cocoa sector, with verified evidence.',
     problem: 'Pesticide residue data and chemical usage records in Ghana\'s agricultural sector are fragmented across legacy PDFs, regulatory registries, and academic theses, characterized by OCR anomalies, inconsistent reporting formats, and undefined notation.',
     system: 'A reproducible Python pipeline with SHA-256 checksum-locked sources, coordinate-based table parsers, Tesseract OCR fallback, and an automated Pytest test suite that verifies 346 verbatim quote evidence items against source pages.',
-    technologies: ['Python', 'Pandas', 'Pytest', 'PDF Table Parser', 'OCR (Tesseract)', 'Schema Analysis', 'Data Quality'],
+    technologies: ['Python', 'PyMuPDF', 'Pytest', 'OCR (Tesseract)', 'Schema Analysis', 'Data Quality'],
     capabilities: [
       'Coordinate-based PDF table parsing with independent cell cross-checking',
       'SHA-256 checksum locking of all immutable raw sources and legacy references',
@@ -114,14 +148,12 @@ export const projects: Project[] = [
 
 /**
  * Team work shown in the Selected Work gallery. It has an evidence page
- * (see projectEvidence.ts) rather than the long-form case study, and is kept
- * apart from `projects` so the terminal, which assumes a full write-up, is
- * unaffected.
+ * (see projectEvidence.ts) rather than the long-form case study.
  */
 export const deployedWork: Project[] = [
   {
     id: 'folium',
-    number: '06',
+    number: '07',
     title: 'Folium',
     subtitle: 'AI-Assisted Crop Screening & Smart Water Intelligence Platform',
     category: 'KELNODE LABS · NORTHERN GHANA INNOVATION HACKATHON 2026',
@@ -133,13 +165,14 @@ export const deployedWork: Project[] = [
     cta: 'View Project Evidence',
     ctaLink: '/case-study/folium',
     status: 'LIVE',
+    statusLabel: 'Public prototype',
     featured: true,
     liveUrl: 'https://folium-mu.vercel.app',
     isPrivateRepo: true,
   },
   {
     id: 'mabia-ai',
-    number: '05',
+    number: '08',
     title: 'MABIA AI',
     subtitle: 'CHPS Emergency Response, Voice Outreach and Nutrition Coordination Platform',
     category: 'UNICEF STARTUP LAB · AI FOR NURTURING CARE HACKATHON 2026',
@@ -149,6 +182,7 @@ export const deployedWork: Project[] = [
     cta: 'View Project Evidence',
     ctaLink: '/case-study/mabia-ai',
     status: 'LIVE',
+    statusLabel: 'Public prototype',
     featured: true,
     liveUrl: 'https://mabia-ai.vercel.app/login',
     repoUrl: 'https://github.com/NasamuAlhassan/Mabia-AI',

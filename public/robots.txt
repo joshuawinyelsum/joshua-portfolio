@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://joshua-portfolio.vercel.app/sitemap.xml
+Sitemap: https://joshua-winyelsum.vercel.app/sitemap.xml
 

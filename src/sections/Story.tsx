@@ -62,7 +62,7 @@ export function Story() {
     <section id="story" className="section">
       <div className="container-content grid items-start gap-x-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <div className="lg:sticky lg:top-28">
-          <SectionHeader title="My Story" subtitle="A journey of curiosity, code, and purpose." accent="purpose." />
+          <SectionHeader title="My Story" subtitle="From building software to studying how machines see." accent="how machines see." />
         </div>
 
         <ol ref={listRef} className="story">

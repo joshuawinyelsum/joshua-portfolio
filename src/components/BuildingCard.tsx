@@ -24,7 +24,7 @@ export function BuildingCard({ project, index }: BuildingCardProps) {
         </div>
         <p className="text-body text-ink-soft">{project.description}</p>
         <div className="md:justify-self-end">
-          <StatusTag status={project.status} />
+          <StatusTag status={project.status} label={project.statusLabel} />
         </div>
       </ScrollReveal>
     </li>

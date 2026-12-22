@@ -1346,3 +1346,91 @@ textarea.field__control {
     transform: none !important;
   }
 }
+
+/* ======================================================================
+   Engineering Stack: a technology's detail, anchored to the technology.
+   The wrapper holds both, so the pointer can travel from one to the other
+   (the padding is the bridge) and Tab moves from the technology into the
+   detail's links. Absolutely positioned: nothing around it moves.
+   ====================================================================== */
+.stack-item {
+  position: relative;
+  display: inline-flex;
+}
+
+.stack-detail {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+}
+
+.stack-detail--below {
+  top: 100%;
+  padding-top: 0.5rem;
+}
+
+.stack-detail--above {
+  bottom: 100%;
+  padding-bottom: 0.5rem;
+}
+
+.stack-detail__card {
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1.125rem 1.25rem 1.25rem;
+  border: 1px solid rgb(var(--rgb-line) / 0.08);
+  border-radius: 14px;
+  background: rgb(var(--rgb-surface));
+  box-shadow: var(--shadow-frame);
+  text-align: left;
+  white-space: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stack-detail__card {
+    animation: stack-detail-in 140ms var(--ease-out) both;
+  }
+}
+
+@keyframes stack-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.stack-detail__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.375rem -0.5rem 0 0;
+  border-radius: var(--radius-control);
+  color: rgb(var(--rgb-ink-muted));
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.stack-detail__close:hover {
+  background: rgb(var(--rgb-sunken));
+  color: rgb(var(--rgb-ink));
+}
+
+.stack-detail__project {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: var(--weight-semibold);
+  color: rgb(var(--rgb-ink));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--rgb-line) / 0.25);
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.stack-detail__project:hover {
+  color: rgb(var(--rgb-accent));
+}
+
+.stack-detail__project--plain {
+  text-decoration: none;
+}

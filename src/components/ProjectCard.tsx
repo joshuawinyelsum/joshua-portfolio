@@ -35,7 +35,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-title font-bold text-ink">{project.title}</h3>
-          <StatusTag status={project.status} />
+          <StatusTag status={project.status} label={project.statusLabel} />
         </div>
 
         <p className="mt-2 line-clamp-3 max-w-xl text-small text-ink-soft">{project.summary}</p>
@@ -49,10 +49,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <ArrowLink to={project.ctaLink} aria-label={`${project.title}: ${project.cta}`}>
               {projectEvidence[project.id] ? 'Project Evidence' : 'Case Study'}
             </ArrowLink>
-          ) : (
+          ) : project.ctaLink ? (
             <ArrowLink href={project.ctaLink} external>
               {project.cta}
             </ArrowLink>
+          ) : (
+            <span className="text-small font-medium text-ink-muted">Not publicly deployed</span>
           )}
           <PreviewNote project={project} />
         </div>

@@ -16,8 +16,8 @@ export function Contact() {
               Let's build something <span className="text-accent">useful</span>.
             </h2>
             <p className="mt-6 max-w-md text-lead text-ink-soft">
-              Have a problem worth solving, a system worth building, or an interesting research
-              question? Let's talk.
+              I welcome software and backend engineering roles, computer vision and machine learning work, research
+              collaborations, internships and fellowships.
             </p>
           </ScrollReveal>
 

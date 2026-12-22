@@ -21,7 +21,7 @@ export function FeaturedProject({ project }: { project: Project }) {
         <div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <p className="eyebrow">Featured Project</p>
-            <StatusTag status={project.status} />
+            <StatusTag status={project.status} label={project.statusLabel} />
           </div>
 
           <h3 className="mt-5 text-title-lg font-bold text-ink">{project.title}</h3>

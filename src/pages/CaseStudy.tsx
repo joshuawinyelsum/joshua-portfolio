@@ -30,7 +30,7 @@ const cfssArchitecture = [
 const cpwArchitecture = [
   { layer: 'Next.js App Router', desc: 'Full-stack SSR/SSG client and server route endpoints' },
   { layer: 'NextAuth Security Layer', desc: 'Role-based access control, session validation & audit logging' },
-  { layer: 'Prisma ORM & PostgreSQL', desc: 'Relational data modeling across 12 operational domains' },
+  { layer: 'Prisma ORM & PostgreSQL', desc: 'Relational data modeling across 18 data models' },
   { layer: 'Dual-Tier Vercel Blob Storage', desc: 'Private store for applicant photos & public CMS media' },
   { layer: 'Paystack Payment Gateway', desc: 'Donation initialization & HMAC-SHA512 webhook verification' },
   { layer: 'Arkesel SMS Gateway', desc: 'Automated application SMS notifications & administrative broadcast' },
@@ -77,17 +77,17 @@ const cfssDecisions = [
 ];
 
 const cfssContribution = [
-  'Architected the offline-first survey collection flow utilizing IndexedDB (Dexie) and service workers',
+  'Built the offline-first survey collection flow using IndexedDB (Dexie) and service workers',
   'Developed the bi-directional survey synchronization and conflict-resolution engine',
   'Integrated Leaflet and MapLibre GIS mapping for student community boundary calculations and GPS logging',
   'Engineered role-isolated FastAPI route controllers and dependency injectors for Student, Coordinator, and Admin workflows',
   'Implemented automated PDF export generation for survey data and student rosters using jsPDF',
-  'Verified system reliability against Neon PostgreSQL staging with over 50 automated test suites',
+  'Verified behaviour against Neon PostgreSQL in staging, backed by 695 backend test functions',
 ];
 
 const cfssEvidence = [
-  '50+ backend automated test suites passing (covering auth flows, GIS mapping, sync logic, and role isolation)',
-  'Playwright end-to-end recovery test suite verifying authentication, PDF exports, and admin mutations',
+  '695 backend test functions across 98 pytest files (auth flows, GIS mapping, sync logic and role isolation)',
+  '25 Playwright end-to-end specifications covering authentication, PDF exports and admin mutations',
   'Local staging verification against Neon PostgreSQL confirming connection budgets, rate limits, and RBAC enforcement',
   'Verified offline draft creation and synchronization recovery without data loss',
 ];
@@ -106,7 +106,7 @@ const cpwDecisions = [
     detail: 'Applicant confirmation SMS triggers via Arkesel operate asynchronously with defensive status logging, preventing regional telecom network latencies from degrading the user submission experience.',
   },
   {
-    title: 'Relational Integrity Across 12 Operational Domains',
+    title: 'Relational Integrity Across 18 Data Models',
     detail: 'Prisma ORM schemas were modeled for relational consistency across members, applications, donations, events, articles, comments, reactions, SMS history, templates, and audit logs.',
   },
 ];
@@ -124,7 +124,7 @@ const cpwContribution = [
 
 const cpwEvidence = [
   'Live production platform active at coachprospersworld.org with automated payment and SMS workflows',
-  '9 automated security and integration test suites passing in repository',
+  '167 automated security and integration test cases across 9 test files',
   'Verified cryptographic HMAC-SHA512 signature validation on Paystack webhook routes',
   'Zero public indexing of private applicant uploads through dual-tier storage separation',
 ];
@@ -158,7 +158,7 @@ const masteryContribution = [
 ];
 
 const masteryEvidence = [
-  '18 passing unit tests in Vitest covering scheduling service formulas and graph cycle prevention',
+  'Vitest unit tests covering scheduling service formulas and graph cycle prevention',
   'Strict TypeScript compilation with zero type errors across all route handlers and services',
   'Complete relational schema modeled in Prisma covering courses, concepts, dependencies, reviews, and failures',
   'Verified cycle rejection preventing invalid topological ordering in concept graphs',

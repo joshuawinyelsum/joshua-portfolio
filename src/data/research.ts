@@ -1,28 +1,69 @@
 import { ResearchArea, ResearchSource } from '../types';
 
+/**
+ * Research topics, each with its honest stage. "Active investigation" means
+ * work is happening in a named project; nothing here is published.
+ */
 export const researchAreas: ResearchArea[] = [
   {
-    title: 'Dataset Discovery',
-    description: 'Finding what datasets actually exist.',
+    title: 'Robust visual recognition',
+    description:
+      'How image classifiers degrade under shifts in light, colour and capture device, and which training changes actually help.',
+    stage: 'Experimentation',
+    evidence: 'Folium leaf-screening experiments',
   },
   {
-    title: 'Schema Analysis',
-    description: 'Understanding how different sources represent similar information.',
+    title: 'Vision under uncontrolled capture',
+    description:
+      'Detecting blur, glare, poor framing and unfamiliar inputs before a model answers, and abstaining when the checks fail.',
+    stage: 'Active investigation',
+    evidence: 'Folium screening gates; Notant page checks',
   },
   {
-    title: 'Data Quality',
-    description: 'Identifying missing, inconsistent, duplicated, or unreliable information.',
+    title: 'Document understanding & examination assessment',
+    description:
+      'Reading answer sheets and question papers from ordinary phone photographs, with every uncertain reading decided by a person.',
+    stage: 'Active investigation',
+    evidence: 'Notant',
   },
   {
-    title: 'Canonicalization',
-    description: 'Creating consistent structures across fragmented datasets.',
+    title: 'Agricultural visual intelligence',
+    description:
+      'Transfer learning on field photographs of Ghanaian crops, and the gap between laboratory leaf images and real field conditions.',
+    stage: 'Experimentation',
+    evidence: 'Folium',
   },
   {
-    title: 'Pipeline Gaps',
-    description: 'Understanding where information breaks down between collection, storage, processing, and use.',
+    title: 'Dataset quality & evaluation',
+    description:
+      'Auditing datasets for provenance and domain bias; quarantined test sets, out-of-distribution benchmarks and calibration.',
+    stage: 'Active investigation',
+    evidence: 'Folium dataset audits; GhanaAgriChem',
+  },
+  {
+    title: 'Edge AI & efficient inference',
+    description: 'Models small and fast enough to run on phones and low-cost devices without a connection.',
+    stage: 'Research interest',
+  },
+  {
+    title: 'Offline-capable intelligent systems',
+    description:
+      'Bringing the offline-first engineering of my field and health apps to systems that also need a model to answer.',
+    stage: 'Problem exploration',
+    evidence: 'CFSS, MABIA AI and Folium offline clients',
   },
 ];
 
+/** How an investigation is run, from question to documented limits. */
+export const researchMethod = [
+  'Question',
+  'Controlled experiment',
+  'Held-out & out-of-distribution evaluation',
+  'Calibration & abstention',
+  'Documented limits',
+];
+
+/** Sources investigated in the agricultural-chemical data research. */
 export const researchSources: ResearchSource[] = [
   { name: 'Environmental Protection Agency', abbreviation: 'EPA Ghana' },
   { name: 'Plant Protection and Regulatory Services Directorate', abbreviation: 'PPRSD' },

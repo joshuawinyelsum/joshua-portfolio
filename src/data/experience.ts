@@ -8,7 +8,7 @@ export const experience: ExperienceItem[] = [
     period: '30 November – 2 December 2026',
     location: 'Tamale, Ghana',
     description:
-      'Led product direction, technical architecture, and system integration for Folium within a five-member team (KelNode Labs). Translated smallholder farming challenges into technical requirements, coordinating the React PWA, FastAPI backend, EfficientNet-B0 tomato leaf screening pipeline, FAO-56 irrigation engine, and Wokwi ESP32 simulation for live product demonstration.',
+      'Led product direction, technical architecture and system integration for Folium in a five-member team (KelNode Labs). Translated smallholder farming problems into technical requirements and coordinated the React PWA, FastAPI backend, tomato-leaf screening pipeline, FAO-56 irrigation engine and Wokwi ESP32 simulation for the live demonstration. Individually, wrote most of the leaf-screening training and evaluation code; the prototype, pitch and field research were team work.',
     meta: 'University for Development Studies (UDS), School of Business · EU–Ghana Pact for Skills in partnership with UNCDF · 115 participants selected from 361 applicants.',
     technologies: ['React', 'TypeScript', 'Python', 'FastAPI', 'PyTorch', 'FAO-56', 'ESP32 (Wokwi)'],
     project: {
@@ -20,7 +20,7 @@ export const experience: ExperienceItem[] = [
   {
     company: 'Coach Prosper’s World',
     role: 'Software & Technology Lead',
-    description: 'Lead engineer for the organization’s digital platform and administrative systems, architecting full-stack web applications, automated SMS messaging, and donation workflows.',
+    description: 'Lead engineer for the organization’s production platform: Next.js and PostgreSQL architecture, private applicant document storage, Paystack donations with verified webhooks, and automated SMS. The platform is live at coachprospersworld.org.',
     technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Paystack', 'Arkesel SMS'],
   },
   {
