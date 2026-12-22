@@ -55,7 +55,7 @@ export const projectEvidence: Record<string, ProjectEvidence> = {
     stack: [
       { layer: 'Frontend / PWA', items: ['React 18', 'TypeScript', 'Vite', 'PWA', 'Web Push'] },
       { layer: 'Backend & Data', items: ['Python 3.11+', 'FastAPI', 'SQLAlchemy (async)', 'PostgreSQL 16', 'Alembic'] },
-      { layer: 'AI & Water Engine', items: ['PyTorch', 'timm (EfficientNet-B0)', 'FAO-56', 'Open-Meteo'] },
+      { layer: 'AI & Water Engine', items: ['PyTorch', 'torchvision (EfficientNet-B0)', 'FAO-56', 'Open-Meteo'] },
       { layer: 'Edge Simulation', items: ['ESP32 (Wokwi)', 'Arduino / C++', 'DHT22', 'HC-SR04'] },
       { layer: 'Voice & Language', items: ['Tɛkyerɛma (ASR, TTS, Translation)', 'Meta MMS-LID-4017', 'Gemini (tool routing)'] },
       { layer: 'Deployment', items: ['Vercel', 'Railway', 'Supabase'] },

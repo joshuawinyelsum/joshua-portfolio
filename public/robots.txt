@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
+# A Markdown summary of this site for language models: https://joshua-winyelsum.vercel.app/llms.txt
 Sitemap: https://joshua-winyelsum.vercel.app/sitemap.xml
-

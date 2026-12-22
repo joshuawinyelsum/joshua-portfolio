@@ -13,8 +13,11 @@ import { Credentials } from '../sections/Credentials';
 import { CareerDirection } from '../sections/CareerDirection';
 import { Contact } from '../sections/Contact';
 import { Footer } from '../sections/Footer';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function Home() {
+  usePageMeta('/');
+
   return (
     <>
       <main>

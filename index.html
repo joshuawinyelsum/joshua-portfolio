@@ -3,9 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Page metadata. The build replaces everything between these markers
+         per route (see the prerender plugin in vite.config.ts and src/data/seo.ts). -->
+    <!--seo:start-->
     <title>Joshua Winyelsum | Software Engineer &amp; Computer Vision Researcher</title>
     <meta name="description" content="Joshua Winyelsum is a software engineer and independent computer vision researcher in Ghana. He builds backend and offline-first systems and investigates robust visual perception for real-world conditions." />
-    
+    <link rel="canonical" href="https://joshua-winyelsum.vercel.app/" />
+    <!--seo:end-->
+
     <!-- Prevent Theme Flash (FOUC) -->
     <script>
       (function() {
@@ -23,56 +28,18 @@
       })();
     </script>
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://joshua-winyelsum.vercel.app/" />
-    
-    <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="Joshua Winyelsum | Software Engineer &amp; Computer Vision Researcher" />
-    <meta property="og:description" content="Joshua Winyelsum is a software engineer and independent computer vision researcher in Ghana. He builds backend and offline-first systems and investigates robust visual perception for real-world conditions." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://joshua-winyelsum.vercel.app/" />
-    <meta property="og:image" content="https://joshua-winyelsum.vercel.app/og-image.jpg" />
-    <meta property="og:site_name" content="Joshua Winyelsum Portfolio" />
-
-    <!-- Twitter/X Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Joshua Winyelsum | Software Engineer &amp; Computer Vision Researcher" />
-    <meta name="twitter:description" content="Joshua Winyelsum is a software engineer and independent computer vision researcher in Ghana. He builds backend and offline-first systems and investigates robust visual perception for real-world conditions." />
-    <meta name="twitter:image" content="https://joshua-winyelsum.vercel.app/og-image.jpg" />
-
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Without JavaScript the prerendered content is shown as-is: no entrance
+         animation, and project rows hidden behind "Show all" are listed. -->
+    <noscript>
+      <style>
+        .reveal { opacity: 1 !important; transform: none !important; }
+        .collection-row[hidden] { display: block !important; }
+        .collection-toggle, .collection-filter, .collection-link[aria-haspopup] { display: none !important; }
+      </style>
+    </noscript>
     
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Joshua Winyelsum",
-      "jobTitle": "Software Engineer & Independent Computer Vision Researcher",
-      "url": "https://joshua-winyelsum.vercel.app/",
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "University for Development Studies",
-        "location": "Tamale, Ghana"
-      },
-      "knowsAbout": [
-        "Computer Vision",
-        "Robust Visual Perception",
-        "Machine Learning",
-        "Backend Engineering",
-        "Offline-First Systems",
-        "Data Engineering",
-        "PyTorch",
-        "OpenCV",
-        "FastAPI",
-        "PostgreSQL"
-      ],
-      "sameAs": [
-        "https://github.com/joshuawinyelsum",
-        "https://www.linkedin.com/in/joshuawinyelsumakum"
-      ]
-    }
-    </script>
   </head>
   <body>
     <div id="root"></div>

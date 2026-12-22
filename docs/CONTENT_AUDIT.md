@@ -45,3 +45,32 @@ visual design was changed except the Engineering Stack detail interaction.
 - Tɛkyerɛma attribution: kept as Prince Alhassan Nasamu's models, per your earlier instruction, even though Folium's README now names Khaya as the default speech provider.
 - `og:image` points to `/og-image.jpg`, which does not exist in `public/`. Not fixed: it needs an image you approve.
 - Folium experiment figures (macro-F1 values) are real but internal and not peer reviewed, so the site describes the findings without quoting them.
+
+## Project batch, 22 December 2026 (Selected Work, collection, details, discoverability)
+
+Facts re-checked in each repository before writing. Repository paths are on
+this machine under `Workspace/Projects/`.
+
+| Item | Before | Now | Evidence |
+| --- | --- | --- | --- |
+| Selected Work | Coach Prosper's World as a large featured project, then six cards | Exactly CFSS, Folium, Notant as three equal rows; everything else in Explore All Projects | Brief |
+| CFSS tests | "695 backend test functions in 98 pytest files; 25 Playwright specs" (miscounted: 98 included non-suite files) | 608 passed / 5 skipped on the final tree, 603 on PostgreSQL 16; Playwright 147 passed across 26 specs, 16 failures triaged | `cfss-project/docs/release/RELEASE_READINESS.md` (9 Nov 2026) |
+| CFSS status | "Built, not deployed" | "Built, staging only"; not piloted, not used in the 2026 practical | `CFSS_STAGING_DEPLOYMENT_REPORT.md`; `CFSS_PRODUCTION_READINESS_MASTER_PLAN.md`; keynote speaker notes |
+| CFSS / DCROP | Not mentioned | Built for the UDS third-trimester field practical programme (TTFPP), run by DCROP. The acronym is not expanded on the site: two different expansions appear in the repository | `CFSS_QUICK_REFERENCE.md`; `cfss-presentation/definitive/SOURCES.md` |
+| CFSS contribution | Team-style wording ("conflict-resolution engine", "GPS accuracy thresholds before polygons") | Designed and built end to end; git history has a single author; no team or client named. Role label kept as you set it | `git log`; `StudentMap.tsx`, `lib/sync.ts`, `rate_limiter.py` |
+| CFSS stack | Leaflet, Docker | Leaflet, MapLibre, Turf, Redis, SQLAlchemy added; Docker removed from the CV line (Postgres-only compose) | `frontend/package.json`, `backend/pyproject.toml` |
+| Folium model | "timm (EfficientNet-B0)" on the evidence page, stack, CV | torchvision EfficientNet-B0; timm is only in Prince's separate LEAF22 model, so the timm skill entry is removed | `docs/deployment/MODEL_CARD.md`; `vision/backbones.py`; git authors |
+| Folium figures | None | Macro-F1 0.682 vs 0.628 (786 validation photos), ECE 0.063, 34% answered / 92.9% right at 0.75 (validation, not independent), Bangladesh field test 212/212 leaf curl, 0/50 blight, 37% of out-of-scope photos named | `docs/cnn-improvement-next/PHASE_CLOSURE.md`; ADR-009; `docs/phase-23/EVALUATION_REPORT.md` |
+| Folium availability | Public prototype | Still the label; the limitation says the hosted model service is offline (API returned 404 on 22 Dec) | Live check |
+| Notant tests | "252 backend and 16 end-to-end tests" | 334 backend (333 passed, 1 skipped) and 24/24 end-to-end, 5 Dec 2026 | `Notant/docs/TEST_STRATEGY.md` §2.18 |
+| Notant accuracy | "synthetic only" | Same, with the held-out synthetic figures (82.8% read without review, 17.2% to review, 1 silent error of 52,000) | `docs/measurements/engine-2.0.0/omr_heldout.txt` |
+| Notant theory marking | "manages hand marking" | Hand marking only; no automatic theory marking or handwriting recognition | ADR 0024 §9 |
+| Notant deployment | Not linked | Linked as "Test deployment" (sign-in page loads); not for real examination records | `docs/infrastructure-migration/verification-report.md`; live check 22 Dec |
+| Notant screens | None | Three phone screens from its Playwright runs with synthetic sheets (resized to WebP only) | `Notant/frontend/e2e/screenshots/` |
+| Collection additions | n/a | Tribe Fuego (live at tribefuego.vercel.app, single author) and this portfolio | `tribe fuego/README.md`, live check |
+| Not added | n/a | TOLUM (README calls it proposed; generic commit author), HostelLink (no commits), Kelnode site (early marketing site; already in Currently Building) | Repository checks |
+| Social image | `og-image.jpg` referenced but missing | `og-image.png` (1200x630) in the hero's style, generated from text only | `public/og-image.png` |
+
+Screens in device frames are real captures, only resized: CFSS (staging,
+fictional data), Folium (public prototype), Notant (automated tests,
+synthetic sheets).

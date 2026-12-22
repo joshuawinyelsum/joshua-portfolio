@@ -14,7 +14,7 @@ export const skills: Skill[] = [
     usedIn: [
       { id: 'folium', use: 'FastAPI service, leaf-model training and evaluation code' },
       { id: 'notant', use: 'API, background reading worker and image processing' },
-      { id: 'cfss', use: 'FastAPI backend and its 695 test functions' },
+      { id: 'cfss', use: 'FastAPI backend, sync API and its test suite' },
       { id: 'agrichem', use: 'Extraction, verification and validation pipeline' },
     ],
   },
@@ -137,12 +137,6 @@ export const skills: Skill[] = [
     category: 'Computer Vision & Machine Learning',
     summary: 'Training, evaluating and serving image classifiers, including controlled robustness experiments.',
     usedIn: [{ id: 'folium', use: 'Tomato-leaf classifiers, training engine and inference worker' }],
-  },
-  {
-    name: 'timm',
-    category: 'Computer Vision & Machine Learning',
-    summary: 'Pretrained vision backbones for classifiers.',
-    usedIn: [{ id: 'folium', use: 'Backbones for the multi-crop leaf classifier' }],
   },
   {
     name: 'Transfer Learning (EfficientNet-B0)',
@@ -314,8 +308,8 @@ export const skills: Skill[] = [
     category: 'Systems, Infrastructure & Reliability',
     summary: 'Backend and pipeline tests run against real databases, not mocks, where it matters.',
     usedIn: [
-      { id: 'cfss', use: '695 test functions across 98 files' },
-      { id: 'notant', use: '252 backend tests passing in the latest recorded run' },
+      { id: 'cfss', use: '608 backend tests passing in the 9 November 2026 release-readiness run' },
+      { id: 'notant', use: '333 of 334 backend tests passing (1 skipped) in the latest full run' },
       { id: 'folium', use: 'API and machine-learning test suites' },
       { id: 'agrichem', use: 'Schema, limit and provenance checks' },
     ],
@@ -334,8 +328,8 @@ export const skills: Skill[] = [
     category: 'Systems, Infrastructure & Reliability',
     summary: 'End-to-end browser tests against running builds.',
     usedIn: [
-      { id: 'cfss', use: '25 end-to-end specifications' },
-      { id: 'notant', use: '16 end-to-end tests passing' },
+      { id: 'cfss', use: '147 browser tests passing across 26 specifications' },
+      { id: 'notant', use: '24 of 24 end-to-end tests passing' },
     ],
   },
   {

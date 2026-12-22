@@ -7,6 +7,9 @@ import { projectEvidence } from '../data/projectEvidence';
 import { projectMedia } from '../data/projectMedia';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ProjectEvidenceSection } from '../components/projects/ProjectEvidenceSection';
+import { ProjectDetailBody } from '../components/projects/ProjectDetailBody';
+import { DeviceShowcase } from '../components/projects/DeviceShowcase';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { PreviewNote, ProjectScreen, getPreviewKind } from '../components/projects/ProjectScreen';
 import { ArrowLink } from '../components/ui/ArrowLink';
 import { Button } from '../components/ui/Button';
@@ -19,12 +22,12 @@ import { Footer } from '../sections/Footer';
 // ==========================================
 
 const cfssArchitecture = [
-  { layer: 'Student & Coordinator Portals', desc: 'Progressive web interface with Leaflet GIS mapping & GPS capture' },
-  { layer: 'IndexedDB / Dexie Storage', desc: 'Local draft persistence and offline synchronization queue' },
-  { layer: 'Bi-Directional Sync Layer', desc: 'Resolves survey conflict states when connectivity returns' },
-  { layer: 'FastAPI Backend Engine', desc: 'Python 3.12 API with role-based auth, rate-limiting & PDF generation' },
-  { layer: 'PostgreSQL Database', desc: 'Relational storage for survey schemas, respondents, and spatial geometries' },
-  { layer: 'Celery / Redis Worker Layer', desc: 'Background tasks for heavy batch exports and notification outboxes' },
+  { layer: 'Student, Leader & Coordinator Portals', desc: 'Next.js progressive web app with Leaflet drawing tools on a MapLibre basemap, and GPS capture' },
+  { layer: 'IndexedDB / Dexie Outbox', desc: 'Every field action is stored locally first, with drafts kept across reloads' },
+  { layer: 'Sync Layer', desc: 'Outbox replayed with Web Locks and backoff; replays are idempotent on the server' },
+  { layer: 'FastAPI Backend', desc: 'Python 3.12 API with role-based access, survey, boundary and attendance policies, and exports' },
+  { layer: 'PostgreSQL Database', desc: 'SQLAlchemy 2 models and Alembic migrations for surveys, communities, boundaries and audit records' },
+  { layer: 'Redis & Celery', desc: 'Rate limits shared across API workers, failing closed; a Celery worker delivers email' },
 ];
 
 const cpwArchitecture = [
@@ -59,37 +62,36 @@ const agrichemArchitecture = [
 
 const cfssDecisions = [
   {
-    title: 'Offline-First Local Queueing via Dexie',
-    detail: 'Field workers frequently operate in remote communities without cellular data. All draft surveys, respondent records, and GPS breadcrumbs persist in IndexedDB first, automatically queuing for background sync once the device reconnects.',
+    title: 'Local Outbox First',
+    detail: 'Field workers often have no signal. Surveys and boundary edits are written to IndexedDB first and queued, so losing the connection never loses work; the server treats a replayed sync as the same request.',
   },
   {
-    title: 'Defensive GPS Accuracy & Boundary Validation',
-    detail: 'Mobile GPS hardware exhibits significant signal variance in field environments. Implemented boundary and accuracy thresholds to filter anomalous readings before computing survey area polygons or traveling distances.',
+    title: 'Geometry Checked Twice',
+    detail: 'Turf computes area, perimeter and self-intersections in the browser for immediate feedback, and the server recomputes them before a boundary is accepted. Areas are recorded as field estimates, not statutory boundaries.',
   },
   {
-    title: 'Strict Role-Specific Workflow Isolation',
-    detail: 'Enforced role isolation across Students, Field Coordinators, and Administrators. Students can only access assigned surveys and communities, coordinators review and approve field submissions, and administrators manage global rosters and configurations.',
+    title: 'Role Rules in the Interface and the API',
+    detail: 'Students, group leaders, coordinators and administrators see different tools. Only group leaders can submit boundary maps: the interface hides the tools and the API refuses the request.',
   },
   {
-    title: 'Connection Budgeting on Managed PostgreSQL',
-    detail: 'Engineered backend connection budgeting with connection pool constraints to ensure the FastAPI application gracefully throttles requests under connection exhaustion without crashing database workers.',
+    title: 'Shared Rate Limits That Fail Closed',
+    detail: 'Rate-limit counters live in Redis so every API worker enforces the same limit, and the limiter refuses requests rather than letting them through when Redis is unavailable.',
   },
 ];
 
 const cfssContribution = [
-  'Built the offline-first survey collection flow using IndexedDB (Dexie) and service workers',
-  'Developed the bi-directional survey synchronization and conflict-resolution engine',
-  'Integrated Leaflet and MapLibre GIS mapping for student community boundary calculations and GPS logging',
-  'Engineered role-isolated FastAPI route controllers and dependency injectors for Student, Coordinator, and Admin workflows',
-  'Implemented automated PDF export generation for survey data and student rosters using jsPDF',
-  'Verified behaviour against Neon PostgreSQL in staging, backed by 695 backend test functions',
+  'Designed and built the system end to end: FastAPI service, data model and migrations, offline sync, map tools and the role-based interfaces',
+  'Built the offline outbox with Dexie, Web Locks and retry with backoff, against an idempotent sync API',
+  'Built the group-leader map tools with Leaflet, MapLibre and Turf, with geometry checked again on the server',
+  'Implemented PDF and PNG map reports in the browser with jsPDF',
+  'Wrote the backend and Playwright suites and the release-readiness report; no other contributors appear in the repository',
 ];
 
 const cfssEvidence = [
-  '695 backend test functions across 98 pytest files (auth flows, GIS mapping, sync logic and role isolation)',
-  '25 Playwright end-to-end specifications covering authentication, PDF exports and admin mutations',
-  'Local staging verification against Neon PostgreSQL confirming connection budgets, rate limits, and RBAC enforcement',
-  'Verified offline draft creation and synchronization recovery without data loss',
+  '608 backend tests passed, 5 skipped, on the final tree (9 November 2026); 603 passed on PostgreSQL 16',
+  '147 Playwright tests passed across 26 specifications in the same review; 16 failures traced to outdated specs and test-environment issues',
+  'Authorisation probe: 59 of 59 checks passed on PostgreSQL',
+  'Running on staging only; not yet piloted with students or coordinators',
 ];
 
 const cpwDecisions = [
@@ -258,6 +260,8 @@ export function CaseStudy() {
     window.scrollTo(0, 0);
   }, [id]);
 
+  usePageMeta(`/case-study/${id ?? ''}`);
+
   // Team projects are presented through their evidence page.
   const evidenceProject = deployedWork.find((p) => p.id === id);
   const evidence = id ? projectEvidence[id] : undefined;
@@ -289,6 +293,41 @@ export function CaseStudy() {
   const isCPW = project.id === 'coach-prospers-world';
   const isMastery = project.id === 'mastery-os';
   const isAgriChem = project.id === 'agrichem';
+
+  // Projects without a long-form case study use the shared structured detail.
+  if (!isCFSS && !isCPW && !isMastery && !isAgriChem && project.detail) {
+    return (
+      <>
+        <main className="section-padding pb-section pt-28">
+          <article className="container-content">
+            <ArrowLink to="/" back className="!text-ink-muted">
+              Back to home
+            </ArrowLink>
+            <div className="mt-10 max-w-3xl">
+              <ProjectDetailBody
+                project={project}
+                headingLevel="h1"
+                showPageLink={false}
+                media={
+                  project.showcase && (
+                    <div className="max-w-2xl">
+                      <DeviceShowcase showcase={project.showcase} title={project.title} eager />
+                    </div>
+                  )
+                }
+              />
+            </div>
+            <div className="mt-16">
+              <ArrowLink to="/" back>
+                Back to all work
+              </ArrowLink>
+            </div>
+          </article>
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   let architectureItems = cpwArchitecture;
   let decisionsItems = cpwDecisions;
@@ -332,13 +371,14 @@ export function CaseStudy() {
             <ScrollReveal className="mt-10">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <p className="eyebrow">{project.category}</p>
-                <StatusTag status={project.status} />
+                <StatusTag status={project.status} label={project.statusLabel} />
               </div>
 
               <h1 className="mt-5 max-w-4xl break-words text-display font-extrabold text-ink text-balance">
                 {project.title}
               </h1>
               <p className="mt-4 max-w-2xl text-lead font-medium text-ink-muted md:text-xl">{project.subtitle}</p>
+              {project.context && <p className="mt-3 max-w-2xl text-small text-ink-muted">{project.context}</p>}
 
               {/* Actions and context */}
               <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4">
@@ -348,7 +388,7 @@ export function CaseStudy() {
                   </Button>
                 )}
                 {isCPW && <Tag tone="lavender" className="px-3 py-1.5">Role: Software & Technology Lead</Tag>}
-                {isCFSS && <Tag tone="lavender" className="px-3 py-1.5">Stage: Pre-Production Staging & Test Suite</Tag>}
+                {isCFSS && <Tag tone="lavender" className="px-3 py-1.5">Stage: Staging & Test Suite</Tag>}
                 {isMastery && <Tag tone="lavender" className="px-3 py-1.5">Stage: Built Implementation & Unit Test Suite</Tag>}
                 {isAgriChem && <Tag tone="lavender" className="px-3 py-1.5">Stage: Evidence Register & Canonical Datasets</Tag>}
                 {project.isPrivateRepo && (

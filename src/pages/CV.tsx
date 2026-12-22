@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { Link, useNavigate } from 'react-router-dom';
 import { Printer } from 'lucide-react';
 import { experience } from '../data/experience';
@@ -15,8 +16,9 @@ export function CV() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Joshua Winyelsum | Curriculum Vitae | Software Engineer & Computer Vision Researcher';
   }, []);
+
+  usePageMeta('/cv');
 
   const handlePrint = () => {
     window.print();
@@ -134,7 +136,7 @@ export function CV() {
               </h2>
             </div>
             <p className="text-[14px] sm:text-[14.5px] leading-relaxed text-ink-soft text-pretty font-normal">
-              Software engineer and independent computer vision researcher, studying for a BSc in Computer Science at the University for Development Studies. I build backend systems, offline-first applications and data pipelines with FastAPI, Next.js and PostgreSQL, including a live production platform, and test them with Pytest, Vitest and Playwright. My research direction is robust visual perception: computer vision that stays dependable with ordinary phone cameras, uncontrolled light, limited data and limited compute. Current work includes controlled robustness experiments on a tomato-leaf classifier (PyTorch, timm) and examination-sheet reading from phone photographs (OpenCV).
+              Software engineer and independent computer vision researcher, studying for a BSc in Computer Science at the University for Development Studies. I build backend systems, offline-first applications and data pipelines with FastAPI, Next.js and PostgreSQL, including a live production platform, and test them with Pytest, Vitest and Playwright. My research direction is robust visual perception: computer vision that stays dependable with ordinary phone cameras, uncontrolled light, limited data and limited compute. Current work includes controlled robustness experiments on a tomato-leaf classifier (PyTorch, torchvision) and examination-sheet reading from phone photographs (OpenCV).
             </p>
           </section>
 
@@ -173,7 +175,7 @@ export function CV() {
                   Computer Vision & Machine Learning
                 </span>
                 <p className="text-ink-soft leading-relaxed">
-                  PyTorch & torchvision, timm, Transfer Learning (EfficientNet-B0), OpenCV & NumPy, Tesseract OCR, Calibration, Abstention & Out-of-Distribution Evaluation
+                  PyTorch & torchvision, Transfer Learning (EfficientNet-B0), OpenCV & NumPy, Tesseract OCR, Calibration, Abstention & Out-of-Distribution Evaluation
                 </p>
               </div>
 
@@ -310,7 +312,7 @@ export function CV() {
 
               <p className="text-[13.5px] text-ink-soft leading-relaxed">
                 <span className="font-semibold text-ink print:text-black">Problem & Scope: </span>
-                Institutional field-survey system designed for university field research teams operating in rural communities with zero or intermittent cellular connectivity, enforcing coordinator approvals and data consistency upon synchronization.
+                Field-survey and GIS system for the UDS third-trimester field practical programme (run by DCROP), for students working in rural communities with weak or no connectivity, with coordinator review of every submission.
               </p>
 
               <div className="text-[13px] text-ink-soft leading-relaxed space-y-1">
@@ -322,7 +324,7 @@ export function CV() {
                     <strong className="text-ink-soft">Offline-First Local Queueing:</strong> Structured all survey submissions and respondent records to persist in IndexedDB (Dexie) first, automatically queuing mutations for background sync once connectivity returns.
                   </li>
                   <li>
-                    <strong className="text-ink-soft">Geospatial Accuracy Guardrails:</strong> Integrated Leaflet GIS mapping with mobile GPS accuracy boundaries to filter multipath satellite errors before recording community coordinate boundaries.
+                    <strong className="text-ink-soft">Geometry Checked Twice:</strong> Group leaders trace boundaries and roads with Leaflet and MapLibre; Turf computes area, perimeter and self-intersections in the browser, and the server checks them again.
                   </li>
                   <li>
                     <strong className="text-ink-soft">Role-Based Workflow Isolation:</strong> Enforced backend authorization boundaries across Student survey collectors, Field Coordinators (review/approval queue), and Administrators.
@@ -331,9 +333,9 @@ export function CV() {
               </div>
 
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
-                <span><strong>Stack:</strong> FastAPI (Python 3.12), Next.js, PostgreSQL, TypeScript, Dexie (IndexedDB), Leaflet GIS, Docker</span>
+                <span><strong>Stack:</strong> FastAPI (Python 3.12), Next.js, PostgreSQL, TypeScript, Dexie (IndexedDB), Leaflet, MapLibre, Turf, Redis</span>
                 <span>•</span>
-                <span className="text-accent font-semibold print:text-black">Evidence: 695 backend test functions across 98 pytest files · 25 Playwright E2E specifications</span>
+                <span className="text-accent font-semibold print:text-black">Evidence: 608 backend tests passing (9 Nov 2026 release-readiness run) · 147 Playwright tests passing · staging only</span>
               </div>
             </div>
 
@@ -384,7 +386,7 @@ export function CV() {
               </div>
 
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
-                <span><strong>Stack:</strong> React PWA, TypeScript, FastAPI, PostgreSQL, PyTorch, timm, FAO-56, ESP32 (Wokwi simulation)</span>
+                <span><strong>Stack:</strong> React PWA, TypeScript, FastAPI, PostgreSQL, PyTorch, torchvision (EfficientNet-B0), FAO-56, ESP32 (Wokwi simulation)</span>
                 <span>•</span>
                 <span className="text-accent font-semibold print:text-black">Limits: not evaluated with farmers in the field; irrigation controller simulated</span>
               </div>
@@ -433,7 +435,7 @@ export function CV() {
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-ink-muted">
                 <span><strong>Stack:</strong> Python, FastAPI, OpenCV, Celery & Redis, PostgreSQL, Alembic, Next.js PWA, Playwright</span>
                 <span>•</span>
-                <span className="text-accent font-semibold print:text-black">Evidence: 252 backend & 16 E2E tests passing; accuracy measured on synthetic photos only</span>
+                <span className="text-accent font-semibold print:text-black">Evidence: 333 of 334 backend tests and 24 of 24 E2E tests passing (5 Dec 2026); accuracy measured on synthetic sheets only</span>
               </div>
             </div>
 

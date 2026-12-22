@@ -1,5 +1,45 @@
 export type ProjectStatus = 'LIVE' | 'BUILT' | 'IN PROGRESS' | 'RESEARCH' | 'PLANNED';
 
+/** Flat categories for the project collection. A project can sit in several. */
+export type ProjectCategory = 'Software' | 'AI' | 'ML' | 'Data' | 'IoT';
+
+/** A screen shown inside a device mockup. Always a real capture, only resized. */
+export interface DeviceScreen {
+  /** Base path without the width suffix, e.g. /images/projects/folium/device/water */
+  src: string;
+  /** Available widths of `${src}-${width}.webp`, smallest first. */
+  widths: number[];
+  /** Pixel size of the largest file, for layout before load. */
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface ProjectShowcase {
+  /** Laptop for desktop software, a group of phones for mobile-first apps. */
+  device: 'laptop' | 'phones';
+  /** Laptop: [main, secondary]. Phones: [left, centre, right]. */
+  screens: DeviceScreen[];
+  /** What the screens are and where they come from. */
+  caption: string;
+}
+
+/** Structured detail used by the project drawer and the generic project page. */
+export interface ProjectDetail {
+  /** Why the system exists, in one or two sentences. */
+  purpose: string;
+  /** What it does, as short capability statements. */
+  does: string[];
+  /** My part, kept apart from the team's. */
+  contribution: string[];
+  /** One line from input to output. */
+  architecture: string;
+  decisions: string[];
+  limitations: string[];
+  /** Verified results only, each traceable to the project's own records. */
+  evidence: string[];
+}
+
 export interface Project {
   id: string;
   number: string;
@@ -29,6 +69,20 @@ export interface Project {
    * opens the deployed application instead.
    */
   hasCaseStudy?: boolean;
+  /** Collection categories (Software, AI, ML, Data, IoT). */
+  categories: ProjectCategory[];
+  /** My role, in the words used across the site, where it is documented. */
+  role?: string;
+  /** Short problem line for the Selected Work rows. */
+  problemShort?: string;
+  /** Technical specialisation line for the Selected Work rows. */
+  specialization?: string;
+  /** Built by a team; structured data credits me as a contributor. */
+  teamProject?: boolean;
+  /** Who it was built with or for, when that matters. */
+  context?: string;
+  detail?: ProjectDetail;
+  showcase?: ProjectShowcase;
 }
 
 export interface ProjectMedia {
