@@ -20,18 +20,11 @@ export const projectMedia: Record<string, ProjectMedia[]> = {
   ],
   cfss: [
     {
-      src: '/images/projects/cfss/gis-field-map.jpg',
-      alt: 'CFSS fieldwork workspace showing a traced community boundary and road on a satellite map',
-      width: 1600,
+      src: '/images/projects/cfss/screens/gis-leader-map-1440.webp',
+      alt: 'CFSS group leader map workspace: a draft community boundary over satellite imagery of Bonwire, with its area, perimeter and the GIS register',
+      width: 1440,
       height: 900,
-      caption: 'Fieldwork workspace: community boundary and road traced on the GIS map',
-    },
-    {
-      src: '/images/projects/cfss/admin-dashboard.jpg',
-      alt: 'CFSS institutional administration dashboard with registration and survey submission metrics',
-      width: 1600,
-      height: 900,
-      caption: 'Administration dashboard: registration intake and survey submissions',
+      caption: 'Current build, fictional demo accounts (23 December 2026): the group leader’s map workspace with a draft boundary',
     },
   ],
   folium: [

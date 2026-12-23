@@ -8,7 +8,8 @@ import { projectMedia } from '../data/projectMedia';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ProjectEvidenceSection } from '../components/projects/ProjectEvidenceSection';
 import { ProjectDetailBody } from '../components/projects/ProjectDetailBody';
-import { DeviceShowcase } from '../components/projects/DeviceShowcase';
+import { PhoneFrame } from '../components/projects/PhoneFrame';
+import { ProjectPreviewFrame } from '../components/projects/ProjectPreviewFrame';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { PreviewNote, ProjectScreen, getPreviewKind } from '../components/projects/ProjectScreen';
 import { ArrowLink } from '../components/ui/ArrowLink';
@@ -309,10 +310,21 @@ export function CaseStudy() {
                 headingLevel="h1"
                 showPageLink={false}
                 media={
-                  project.showcase && (
-                    <div className="max-w-2xl">
-                      <DeviceShowcase showcase={project.showcase} title={project.title} eager />
-                    </div>
+                  project.preview && (
+                    <figure>
+                      {project.preview.frame === 'phone' && project.preview.gallery ? (
+                        <div className="grid grid-cols-3 gap-3 rounded-[10px] bg-surface-sunken p-4 sm:gap-6 sm:p-8">
+                          {project.preview.gallery.map((screen, i) => (
+                            <PhoneFrame key={screen.src} screen={screen} sizes="(min-width: 768px) 220px, 30vw" eager={i === 0} />
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="max-w-2xl">
+                          <ProjectPreviewFrame project={project} sizes="(min-width: 768px) 672px, 92vw" eager />
+                        </div>
+                      )}
+                      <figcaption className="mt-3 text-caption text-ink-muted">{project.preview.caption}</figcaption>
+                    </figure>
                   )
                 }
               />

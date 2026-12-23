@@ -1436,55 +1436,119 @@ textarea.field__control {
 }
 
 /* ======================================================================
-   Project showcase: real screens in device frames on a quiet studio
-   stage. Frames, depth and shadows are CSS; the screens are untouched
-   captures. The stage has a fixed aspect ratio, so nothing shifts while
-   images load.
+   Featured Projects: three equal landscape cards. The real screen sits in
+   a flat frame (browser window or phone) beside the project's essentials.
    ====================================================================== */
-.showcase {
-  margin: 0;
+.feature-card {
+  display: grid;
+  gap: 1.25rem;
+  height: 100%;
   min-width: 0;
+  padding: 0.875rem;
+  border: 1px solid rgb(var(--rgb-line) / 0.1);
+  border-radius: 14px;
+  background: rgb(var(--rgb-surface));
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.showcase__stage {
-  position: relative;
-  overflow: hidden;
+.feature-card:hover {
+  border-color: rgb(var(--rgb-line) / 0.22);
+}
+
+@media (min-width: 640px) {
+  .feature-card {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.feature-card__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius-card);
+  padding: 7%;
+  overflow: hidden;
+  border-radius: 10px;
   background: rgb(var(--rgb-sunken));
-  container-type: inline-size;
 }
 
-.showcase__scene {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  perspective: 1800px;
+.feature-card__visual--phone {
+  padding: 4% 0;
 }
 
-/* A soft floor shadow the devices stand on. */
-.showcase__scene::after {
-  content: '';
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 7%;
-  height: 5cqw;
-  border-radius: 50%;
-  background: rgb(5 5 7 / 0.16);
-  filter: blur(14px);
-  transform: translateZ(-200px);
-  pointer-events: none;
+.feature-card__visual .window {
+  flex: 1 1 auto;
+  box-shadow: 0 0 0 1px rgb(var(--rgb-line) / 0.1), 0 6px 16px -12px rgb(5 5 7 / 0.3);
 }
 
-.showcase__caption {
-  margin-top: 0.875rem;
+.feature-card__visual .phone-frame {
+  height: 100%;
+  flex: none;
+}
+
+.feature-card__visual .phone-frame__screen {
+  height: 100%;
+  width: auto;
+}
+
+.feature-card__body {
+  min-width: 0;
+  padding: 0 0.25rem 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .feature-card__body {
+    padding: 0.25rem 0.5rem 0.25rem 0;
+  }
+}
+
+.feature-card__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
   color: rgb(var(--rgb-ink-muted));
   font-size: var(--text-caption);
-  line-height: var(--leading-small);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.showcase img {
+.feature-card__number {
+  color: rgb(var(--rgb-accent));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.feature-card__tech {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid rgb(var(--rgb-line) / 0.12);
+  border-radius: 6px;
+  color: rgb(var(--rgb-ink-soft));
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+/* ---- Phone frame: a thin dark bezel, flat, no perspective --------------- */
+.phone-frame {
+  display: inline-block;
+  padding: 5px;
+  border-radius: 22px;
+  background: #141418;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 8px 20px -14px rgb(5 5 7 / 0.45);
+}
+
+.phone-frame__screen {
+  overflow: hidden;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.phone-frame img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1492,236 +1556,221 @@ textarea.field__control {
   object-position: top center;
 }
 
-/* ---- Phones ---------------------------------------------------------- */
-.phone {
-  position: absolute;
-  top: 6%;
-  width: 29cqw;
-  padding: 1.1cqw;
-  border-radius: 4.6cqw;
-  background: #141418;
-  box-shadow:
-    inset 0 0 0 0.35cqw #2c2c33,
-    0 1px 2px rgb(5 5 7 / 0.2),
-    0 28px 46px -22px rgb(5 5 7 / 0.55);
-  transition: transform var(--duration-slow) var(--ease-out);
+/* ---- Controls: compact, rectangular interface buttons ------------------- */
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid rgb(var(--rgb-line) / 0.18);
+  border-radius: 8px;
+  background: rgb(var(--rgb-surface));
+  color: rgb(var(--rgb-ink));
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
-/* Side buttons. */
-.phone::before,
-.phone::after {
-  content: '';
-  position: absolute;
-  width: 0.45cqw;
-  border-radius: 1px;
-  background: #2c2c33;
+.control > svg {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.phone::before {
-  left: -0.4cqw;
-  top: 18%;
-  height: 7%;
+.control:hover {
+  border-color: rgb(var(--rgb-line) / 0.36);
+  background: rgb(var(--rgb-sunken));
 }
 
-.phone::after {
-  right: -0.4cqw;
-  top: 24%;
-  height: 11%;
+.control:focus-visible {
+  outline: 2px solid rgb(var(--rgb-accent));
+  outline-offset: 2px;
 }
 
-.phone__screen {
-  overflow: hidden;
-  border-radius: 3.6cqw;
-  background: #fff;
+.control--primary {
+  border-color: rgb(var(--rgb-ink));
+  background: rgb(var(--rgb-ink));
+  color: rgb(var(--rgb-canvas));
 }
 
-.phone--centre {
-  left: 50%;
-  z-index: 3;
-  transform: translateX(-50%) rotateY(-12deg) rotateX(5deg) translateZ(0);
+.control--primary:hover {
+  border-color: rgb(var(--rgb-ink) / 0.85);
+  background: rgb(var(--rgb-ink) / 0.85);
 }
 
-.phone--left {
-  left: 5%;
-  top: 12%;
-  z-index: 2;
-  transform: rotateY(-12deg) rotateX(5deg) translateZ(-90px) scale(0.94);
-}
-
-.phone--right {
-  right: 5%;
-  top: 12%;
-  z-index: 1;
-  transform: rotateY(-12deg) rotateX(5deg) translateZ(-140px) scale(0.94);
-}
-
-/* ---- Laptop with a browser window behind it --------------------------- */
-.laptop {
-  position: absolute;
-  left: 14%;
-  bottom: 13%;
-  width: 80cqw;
-  transform: rotateY(-14deg) rotateX(5deg);
-  transform-origin: 50% 100%;
-  transition: transform var(--duration-slow) var(--ease-out);
-}
-
-.laptop__lid {
-  padding: 1.5cqw 1.5cqw 2.2cqw;
-  border-radius: 1.8cqw 1.8cqw 0.6cqw 0.6cqw;
-  background: #141418;
-  box-shadow:
-    inset 0 0 0 0.3cqw #2c2c33,
-    0 30px 50px -26px rgb(5 5 7 / 0.55);
-}
-
-.laptop__screen {
-  overflow: hidden;
-  border-radius: 0.4cqw;
-  background: #fff;
-}
-
-.laptop__base {
-  position: relative;
-  height: 1.7cqw;
-  margin: 0 -5.5%;
-  border-radius: 0.3cqw 0.3cqw 1.6cqw 1.6cqw;
-  background: #cfcfd6;
-  box-shadow:
-    inset 0 0.3cqw 0 #e8e8ee,
-    0 14px 24px -12px rgb(5 5 7 / 0.45);
-}
-
-/* The thumb notch on the front edge. */
-.laptop__base::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 13%;
-  height: 0.6cqw;
-  border-radius: 0 0 0.6cqw 0.6cqw;
-  background: #b4b4bd;
-  transform: translateX(-50%);
-}
-
-.dark .laptop__base {
-  background: #4a4a52;
-  box-shadow:
-    inset 0 0.3cqw 0 #5c5c65,
-    0 14px 24px -12px rgb(0 0 0 / 0.7);
-}
-
-.dark .laptop__base::after {
-  background: #3a3a41;
-}
-
-.showcase__back {
-  position: absolute;
-  left: 5%;
-  top: 8%;
-  width: 52cqw;
-  transform: rotateY(-14deg) rotateX(5deg) translateZ(-160px);
-  transition: transform var(--duration-slow) var(--ease-out);
-}
-
-.showcase__back .window {
-  box-shadow:
-    0 0 0 1px rgb(5 5 7 / 0.07),
-    0 20px 36px -22px rgb(5 5 7 / 0.4);
-}
-
-/* Hover eases the scene slightly toward the viewer. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .group:hover .phone--centre {
-    transform: translateX(-50%) rotateY(-6deg) rotateX(2deg) translateZ(20px);
+  .control:hover > svg:not(.-rotate-45) {
+    transform: translateX(2px);
   }
+}
 
-  .group:hover .phone--left {
-    transform: rotateY(-6deg) rotateX(2deg) translateZ(-70px) scale(0.94);
+/* ---- Archive disclosure: one framed row, the whole row is the button ---- */
+.archive-toggle {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 5.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--rgb-line) / 0.14);
+  border-radius: 14px;
+  background: rgb(var(--rgb-surface));
+  color: rgb(var(--rgb-ink));
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+/* A hairline in the accent colour draws across the bottom on hover, focus
+   and while open. */
+.archive-toggle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(var(--rgb-accent));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.archive-toggle:hover {
+  border-color: rgb(var(--rgb-line) / 0.26);
+  background: rgb(var(--rgb-sunken) / 0.55);
+}
+
+.archive-toggle:hover::after,
+.archive-toggle:focus-visible::after,
+.archive-toggle[aria-expanded='true']::after {
+  transform: scaleX(1);
+}
+
+.archive-toggle:focus-visible {
+  outline: 2px solid rgb(var(--rgb-accent));
+  outline-offset: 3px;
+}
+
+.archive-toggle__title {
+  display: block;
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.archive-toggle__sub {
+  display: block;
+  margin-top: 0.375rem;
+  color: rgb(var(--rgb-ink-muted));
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.archive-toggle__side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+}
+
+.archive-toggle__count {
+  color: rgb(var(--rgb-ink-muted));
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-toggle__arrow {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--rgb-line) / 0.18);
+  border-radius: 8px;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.archive-toggle__arrow > svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.archive-toggle:hover .archive-toggle__arrow {
+  border-color: rgb(var(--rgb-accent));
+  color: rgb(var(--rgb-accent));
+}
+
+.archive-toggle[aria-expanded='true'] .archive-toggle__arrow > svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 639px) {
+  .archive-toggle__count {
+    display: none;
   }
+}
 
-  .group:hover .phone--right {
-    transform: rotateY(-6deg) rotateX(2deg) translateZ(-120px) scale(0.94);
+.archive-panel:not([hidden]) {
+  animation: archive-open var(--duration-slow) var(--ease-out) both;
+}
+
+.archive-panel--closing:not([hidden]) {
+  animation: archive-close 220ms var(--ease-out) both;
+}
+
+@keyframes archive-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
-  .group:hover .laptop {
-    transform: rotateY(-8deg) rotateX(3deg);
+@keyframes archive-close {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phone,
-  .laptop,
-  .showcase__back {
+  .archive-toggle,
+  .archive-toggle::after,
+  .archive-toggle__arrow > svg,
+  .control,
+  .control > svg {
     transition: none;
   }
-}
 
-/* ======================================================================
-   Selected Work rows: three equal compositions, text and showcase side by
-   side, alternating on wide screens. Hairlines separate them.
-   ====================================================================== */
-.work-row + .work-row {
-  border-top: 1px solid rgb(var(--rgb-line) / 0.1);
-}
-
-.work-row__index {
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-  color: rgb(var(--rgb-accent));
-}
-
-/* The visual leads on narrow screens; on wide screens the sides alternate. */
-.work-row__visual {
-  order: -1;
-}
-
-@media (min-width: 1024px) {
-  .work-row__visual {
-    order: 0;
-  }
-
-  .work-row--flip .work-row__visual {
-    order: -1;
-  }
-}
-
-/* On phones the stage is square so the devices stay legible. */
-@media (max-width: 639px) {
-  .showcase__stage {
-    aspect-ratio: 1 / 1;
-  }
-
-  .phone {
-    width: 31cqw;
-    top: 9%;
-  }
-
-  .phone--left,
-  .phone--right {
-    top: 16%;
-  }
-
-  .phone--left {
-    left: 3%;
-  }
-
-  .phone--right {
-    right: 6%;
-  }
-
-  .laptop {
-    left: 6%;
-    bottom: 16%;
-    width: 90cqw;
-  }
-
-  .showcase__back {
-    left: 4%;
-    top: 9%;
-    width: 62cqw;
+  .archive-panel:not([hidden]),
+  .archive-panel--closing:not([hidden]) {
+    animation: none;
   }
 }
 
@@ -1755,26 +1804,9 @@ textarea.field__control {
   color: rgb(var(--rgb-canvas));
 }
 
-.collection-filter:focus-visible,
-.collection-link:focus-visible {
+.collection-filter:focus-visible {
   outline: 2px solid rgb(var(--rgb-accent));
   outline-offset: 2px;
-}
-
-.collection-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  min-height: 2.75rem;
-  color: rgb(var(--rgb-accent));
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  border-radius: 4px;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.collection-link:hover {
-  color: rgb(var(--rgb-ink));
 }
 
 .drawer {

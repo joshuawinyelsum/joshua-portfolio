@@ -1,5 +1,5 @@
 import type { Project } from '../types';
-import { allProjects, projectPath, selectedWork } from './projects';
+import { allProjects, projectPath, featuredProjects } from './projects';
 import { researchAreas } from './research';
 import { socialLinks } from './social';
 import { IDENTITY, SITE_URL, prerenderRoutes } from './seo';
@@ -39,7 +39,7 @@ function featuredBlock(p: Project): string {
 export function llmsTxt(): string {
   const github = socialLinks.find((s) => s.platform === 'GitHub')!;
   const linkedin = socialLinks.find((s) => s.platform === 'LinkedIn')!;
-  const others = allProjects.filter((p) => !selectedWork.includes(p));
+  const others = allProjects.filter((p) => !featuredProjects.includes(p));
 
   return [
     '# Joshua Winyelsum',
@@ -64,9 +64,9 @@ export function llmsTxt(): string {
     '',
     `- [Research section](${SITE_URL}/#research)`,
     '',
-    '## Selected projects',
+    '## Featured projects',
     '',
-    selectedWork.map(featuredBlock).join('\n\n'),
+    featuredProjects.map(featuredBlock).join('\n\n'),
     '',
     '## Other projects',
     '',

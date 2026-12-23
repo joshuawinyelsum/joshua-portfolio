@@ -94,25 +94,20 @@ export const projects: Project[] = [
         'The service worker serves the app with the network disabled (precache spec: 3 passed)',
       ],
     },
-    showcase: {
-      device: 'laptop',
-      screens: [
-        {
-          src: '/images/projects/cfss/device/gis-field-map',
-          widths: [800, 1600],
-          width: 1600,
-          height: 900,
-          alt: 'CFSS map workspace with a traced community boundary and road on satellite imagery, and the boundary register showing area, perimeter and vertex count',
-        },
-        {
-          src: '/images/projects/cfss/device/admin-dashboard',
-          widths: [640, 1280],
-          width: 1280,
-          height: 720,
-          alt: 'CFSS administration dashboard with registration and survey submission figures',
-        },
-      ],
-      caption: 'CFSS staging build: the group leader’s map workspace, with the administration dashboard behind it.',
+    cardTitle: 'CFSS',
+    cardCategory: 'Field data systems',
+    cardLine: 'Offline surveys and community maps for the DCROP field practicals at UDS.',
+    keyTech: ['Next.js', 'FastAPI', 'Leaflet'],
+    preview: {
+      frame: 'browser',
+      screen: {
+        src: '/images/projects/cfss/screens/gis-leader-map',
+        widths: [720, 1440],
+        width: 1440,
+        height: 900,
+        alt: 'CFSS group leader map workspace: a draft community boundary over satellite imagery of Bonwire, with its area, perimeter and the GIS register',
+      },
+      caption: 'Current CFSS build, run locally with fictional demo accounts (23 December 2026): the group leader’s map workspace with a draft boundary.',
     },
   },
   {
@@ -247,32 +242,42 @@ export const projects: Project[] = [
         'Regression run on the hosted deployment with synthetic sheets (21 December 2026)',
       ],
     },
-    showcase: {
-      device: 'phones',
-      screens: [
+    cardCategory: 'Document processing',
+    cardLine: 'Marks phone photos of answer sheets; a person settles every doubt.',
+    keyTech: ['OpenCV', 'FastAPI', 'Next.js'],
+    preview: {
+      frame: 'phone',
+      screen: {
+        src: '/images/projects/notant/screens/review-faint-mark',
+        widths: [390, 780],
+        width: 780,
+        height: 1688,
+        alt: 'Notant review screen zoomed on the photographed answer row, asking a person to decide a faint mark the engine was not sure about',
+      },
+      gallery: [
         {
-          src: '/images/projects/notant/device/camera-live',
-          widths: [390],
-          width: 390,
-          height: 844,
-          alt: 'Notant camera screen photographing a written script, outlining the page and asking the user to hold still',
+          src: '/images/projects/notant/screens/scan',
+          widths: [390, 780],
+          width: 780,
+          height: 1688,
+          alt: 'Notant scan screen with Take a photo and Upload photos or a PDF, and tips for a good photo',
         },
         {
-          src: '/images/projects/notant/device/sheet-marked',
-          widths: [360, 720],
-          width: 720,
-          height: 1558,
-          alt: 'Notant sheet marked screen showing a provisional score of 39 out of 200 with correct, incorrect and unanswered counts',
+          src: '/images/projects/notant/screens/result-provisional',
+          widths: [390, 780],
+          width: 780,
+          height: 1688,
+          alt: 'Notant provisional result: score so far 30 of 200, with 29 answers still to be checked by a person',
         },
         {
-          src: '/images/projects/notant/device/review-uncertain',
-          widths: [360, 720],
-          width: 720,
-          height: 1558,
-          alt: 'Notant review screen asking a person to decide a faint mark, with the cropped bubble row from the photo and answer choices',
+          src: '/images/projects/notant/screens/review-faint-mark',
+          widths: [390, 780],
+          width: 780,
+          height: 1688,
+          alt: 'Notant review screen zoomed on the photographed answer row, asking a person to decide a faint mark',
         },
       ],
-      caption: 'Notant screens from its automated browser tests, with synthetic sheets: capture, a marked sheet, and the review of a faint mark.',
+      caption: 'Current Notant build, run locally (23 December 2026) with synthetic demonstration sheets and a demo account: scan, a provisional result, and the review of a faint mark.',
     },
   },
   {
@@ -373,32 +378,19 @@ export const deployedWork: Project[] = [
         'Dataset audit: no exact or near-duplicate photos across the train, validation and test splits',
       ],
     },
-    showcase: {
-      device: 'phones',
-      screens: [
-        {
-          src: '/images/projects/folium/device/check-upload',
-          widths: [360, 499],
-          width: 499,
-          height: 1080,
-          alt: 'Folium Check my plant screen analysing a photographed tomato plant',
-        },
-        {
-          src: '/images/projects/folium/device/check-result',
-          widths: [360, 720],
-          width: 720,
-          height: 1558,
-          alt: 'Folium screening result reporting possible leaf curl signs as a screening result, not a confirmed diagnosis, with advice to see an extension officer',
-        },
-        {
-          src: '/images/projects/folium/device/water',
-          widths: [360, 720],
-          width: 720,
-          height: 1558,
-          alt: 'Folium Water screen with irrigation advice for a farm plot and the Open-Meteo weather forecast',
-        },
-      ],
-      caption: 'Folium PWA: checking a leaf photo, the screening result, and water advice.',
+    cardCategory: 'Computer vision',
+    cardLine: 'Tomato-leaf screening from phone photos that says when it is unsure.',
+    keyTech: ['PyTorch', 'FastAPI', 'React'],
+    preview: {
+      frame: 'browser',
+      screen: {
+        src: '/images/projects/folium/screens/water-advice',
+        widths: [720, 1440],
+        width: 1440,
+        height: 900,
+        alt: 'Folium water advice for a tomato plot: no water needed today, with the reasons and a note that Folium is not sure because rain was not recorded',
+      },
+      caption: 'Current Folium build with a demo farm (23 December 2026): FAO-56 water advice that says when it is unsure. The leaf model could not run locally, so no new leaf-screening result was captured.',
     },
   },
   {
@@ -471,12 +463,12 @@ export const otherWork: Project[] = [
   },
 ];
 
-/** Selected Work: exactly these three, in this order, with equal weight. */
-export const selectedWorkIds = ['cfss', 'folium', 'notant'] as const;
+/** Featured Projects: exactly these three, in this order, with equal weight. */
+export const featuredProjectIds = ['cfss', 'folium', 'notant'] as const;
 
 const everyProject = [...projects, ...deployedWork, ...otherWork];
 
-export const selectedWork: Project[] = selectedWorkIds.map((id) => everyProject.find((p) => p.id === id)!);
+export const featuredProjects: Project[] = featuredProjectIds.map((id) => everyProject.find((p) => p.id === id)!);
 
 /** The full collection: featured first, then the rest by strength of evidence. */
 const collectionOrder = ['cfss', 'folium', 'notant', 'coach-prospers-world', 'mabia-ai', 'mastery-os', 'agrichem', 'tribe-fuego', 'portfolio'];

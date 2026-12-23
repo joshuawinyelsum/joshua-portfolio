@@ -15,12 +15,15 @@ export interface DeviceScreen {
   alt: string;
 }
 
-export interface ProjectShowcase {
-  /** Laptop for desktop software, a group of phones for mobile-first apps. */
-  device: 'laptop' | 'phones';
-  /** Laptop: [main, secondary]. Phones: [left, centre, right]. */
-  screens: DeviceScreen[];
-  /** What the screens are and where they come from. */
+/** A project's real interface, shown flat in a browser window or a phone frame. */
+export interface ProjectPreview {
+  /** Browser window for desktop software, phone frame for mobile-first apps. */
+  frame: 'browser' | 'phone';
+  /** The screen on the Featured Projects card. */
+  screen: DeviceScreen;
+  /** More real screens for the project page, in order. */
+  gallery?: DeviceScreen[];
+  /** What the screens are, where they come from, and when they were captured. */
   caption: string;
 }
 
@@ -47,7 +50,7 @@ export interface Project {
   subtitle: string;
   category: string;
   description: string;
-  /** One concise sentence for showcase cards. */
+  /** One concise sentence for project cards. */
   summary: string;
   problem?: string;
   system?: string;
@@ -73,16 +76,24 @@ export interface Project {
   categories: ProjectCategory[];
   /** My role, in the words used across the site, where it is documented. */
   role?: string;
-  /** Short problem line for the Selected Work rows. */
+  /** Short problem line. */
   problemShort?: string;
-  /** Technical specialisation line for the Selected Work rows. */
+  /** Technical specialisation line for the Featured Projects cards. */
   specialization?: string;
   /** Built by a team; structured data credits me as a contributor. */
   teamProject?: boolean;
   /** Who it was built with or for, when that matters. */
   context?: string;
   detail?: ProjectDetail;
-  showcase?: ProjectShowcase;
+  preview?: ProjectPreview;
+  /** Name on the Featured Projects card, when shorter than the title. */
+  cardTitle?: string;
+  /** Subtle category on the card. */
+  cardCategory?: string;
+  /** One or two lines on the card: the problem or purpose. */
+  cardLine?: string;
+  /** Up to three technologies named on the Featured Projects card. */
+  keyTech?: string[];
 }
 
 export interface ProjectMedia {

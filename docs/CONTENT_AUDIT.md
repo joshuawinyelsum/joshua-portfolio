@@ -74,3 +74,19 @@ this machine under `Workspace/Projects/`.
 Screens in device frames are real captures, only resized: CFSS (staging,
 fictional data), Folium (public prototype), Notant (automated tests,
 synthetic sheets).
+
+## Featured Projects refinement, 23 December 2026
+
+Fresh screenshots, captured from the current code of each project, run
+locally on isolated databases and ports (nothing shared with your own
+development databases; all servers and containers removed afterwards).
+
+| Project | Version captured | Screen | Data | Limitation |
+| --- | --- | --- | --- | --- |
+| CFSS | `release/2026-11-09` at 3707efc, production build of a copy of `frontend/` | Group leader map workspace (Hybrid basemap) with a draft boundary saved through the leader API | Fictional cohort from `cfss-explainer/demo-data/whitelist_demo_cohort.csv`; accounts created directly in the demo database, because self-registration now needs an e-mailed enrollment code | The explainer's own capture clips no longer match the current UI; only the map was captured with data |
+| Folium | `main` at 54a4857 | Water advice for a demo tomato plot (FAO-56 engine, "Folium is not sure" note) | Guest demo access, demo farm at Nyankpala, usual temperatures entered by hand | The TL2 leaf model is in a private Hugging Face repository and not on this machine, and the hosted API returns 404, so no new leaf-screening result could be captured. Check shows "Plant checks are not available right now" locally |
+| Notant | working tree of `feature/assessment-setup-camera` (5df98dd plus your uncommitted changes) | Scan, provisional result, review of a faint mark | Synthetic demonstration sheets from `frontend/e2e/samples` and a generated demo account, driven by a copy of the journey test | The marking-progress dialog in the uncommitted changes did not reach "finished" in the walkthrough, so the dialog itself is not shown |
+
+Old device mockup images (Notant e2e captures from before, resized Folium and
+CFSS screens) were removed. The Folium evidence page gallery still shows the
+2 December captures of the public prototype; they are not used on the home page.

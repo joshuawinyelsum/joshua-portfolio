@@ -2,7 +2,7 @@ import { Hero } from '../sections/Hero';
 import { Story } from '../sections/Story';
 import { About } from '../sections/About';
 import { EngineeringStack } from '../sections/EngineeringStack';
-import { SelectedWork } from '../sections/SelectedWork';
+import { FeaturedProjects } from '../sections/FeaturedProjects';
 import { Research } from '../sections/Research';
 import { Experience } from '../sections/Experience';
 import { LeadershipCommunity } from '../sections/LeadershipCommunity';
@@ -23,7 +23,7 @@ export function Home() {
       <main>
         <Hero />
         <Story />
-        <SelectedWork />
+        <FeaturedProjects />
         <About />
         <EngineeringStack />
         <Research />

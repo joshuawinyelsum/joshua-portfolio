@@ -183,9 +183,9 @@ async function runAudit() {
       // Wait until the page has fully loaded (the HTML is prerendered, so
       // content alone does not mean the stylesheet has applied), then let
       // layout settle.
-      for (let attempt = 0; attempt < 100; attempt++) {
+      for (let attempt = 0; attempt < 300; attempt++) {
         const mounted = await cdp.eval(
-          `location.pathname === ${JSON.stringify(route.path)} && document.readyState === 'complete' && (document.getElementById('root')?.childElementCount ?? 0) > 0`
+          `location.pathname === ${JSON.stringify(route.path)} && document.readyState === 'complete' && getComputedStyle(document.documentElement).getPropertyValue('--rgb-canvas').trim() !== '' && (document.getElementById('root')?.childElementCount ?? 0) > 0`
         );
         if (mounted) break;
         await new Promise((r) => setTimeout(r, 100));

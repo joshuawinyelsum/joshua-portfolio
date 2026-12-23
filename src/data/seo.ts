@@ -1,5 +1,5 @@
 import type { Project } from '../types';
-import { allProjects, projectPath, selectedWork } from './projects';
+import { allProjects, projectPath, featuredProjects } from './projects';
 import { socialLinks } from './social';
 
 /**
@@ -187,14 +187,14 @@ export function structuredData(path: string) {
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': PERSON_ID },
         inLanguage: 'en',
-        hasPart: { '@id': `${SITE_URL}/#selected-work` },
+        hasPart: { '@id': `${SITE_URL}/#featured-projects` },
       },
       {
         '@type': 'ItemList',
-        '@id': `${SITE_URL}/#selected-work`,
-        name: 'Selected Work',
+        '@id': `${SITE_URL}/#featured-projects`,
+        name: 'Featured Projects',
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
-        itemListElement: selectedWork.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': projectId(p) } })),
+        itemListElement: featuredProjects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': projectId(p) } })),
       },
       ...allProjects.map(projectNode),
     );

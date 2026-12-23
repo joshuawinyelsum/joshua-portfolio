@@ -53,7 +53,7 @@ export function Hero() {
           <div {...enter(440)} className={`${enter(440).className} w-full sm:w-auto`}>
             <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-5">
               <Button href="#work" size="lg" icon="arrow" spread className="w-full sm:w-auto">
-                View Selected Work
+                View Featured Projects
               </Button>
               <Button href="#contact" size="lg" variant="secondary" className="w-full sm:w-auto">
                 Get in Touch
