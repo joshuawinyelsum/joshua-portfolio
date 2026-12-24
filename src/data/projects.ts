@@ -251,13 +251,13 @@ export const projects: Project[] = [
     headline: { value: '1 in 52,000', label: 'synthetic answers misread unflagged' },
     keyTech: ['OpenCV', 'FastAPI', 'Next.js'],
     preview: {
-      frame: 'phone',
+      frame: 'browser',
       screen: {
-        src: '/images/projects/notant/screens/review-faint-mark',
-        widths: [390, 780],
-        width: 780,
-        height: 1688,
-        alt: 'Notant review screen zoomed on the photographed answer row, asking a person to decide a faint mark the engine was not sure about',
+        src: '/images/projects/notant/screens/review-desktop',
+        widths: [720, 1440],
+        width: 1440,
+        height: 900,
+        alt: 'Notant review of a photographed answer sheet: the sheet with every reading outlined, 37 things for a person to check, and the answer grid',
       },
       gallery: [
         {
@@ -282,7 +282,7 @@ export const projects: Project[] = [
           alt: 'Notant review screen zoomed on the photographed answer row, asking a person to decide a faint mark',
         },
       ],
-      caption: 'Current Notant build, run locally (23 December 2026) with synthetic demonstration sheets and a demo account: scan, a provisional result, and the review of a faint mark.',
+      caption: 'Current Notant build, run locally (24 December 2026) with synthetic demonstration sheets and a demo account. Laptop: the review of a photographed sheet. Phone: scan, a provisional result and a faint mark.',
     },
   },
   {

@@ -312,15 +312,14 @@ export function CaseStudy() {
                 media={
                   project.preview && (
                     <figure>
-                      {project.preview.frame === 'phone' && project.preview.gallery ? (
-                        <div className="grid grid-cols-3 gap-3 rounded-[10px] bg-surface-sunken p-4 sm:gap-6 sm:p-8">
-                          {project.preview.gallery.map((screen, i) => (
-                            <PhoneFrame key={screen.src} screen={screen} sizes="(min-width: 768px) 220px, 30vw" eager={i === 0} />
+                      <div className="max-w-2xl">
+                        <ProjectPreviewFrame project={project} sizes="(min-width: 768px) 672px, 92vw" eager />
+                      </div>
+                      {project.preview.gallery && (
+                        <div className="mt-4 grid max-w-2xl grid-cols-3 gap-3 rounded-[10px] bg-surface-sunken p-4 sm:gap-6 sm:p-8">
+                          {project.preview.gallery.map((screen) => (
+                            <PhoneFrame key={screen.src} screen={screen} sizes="(min-width: 768px) 200px, 30vw" />
                           ))}
-                        </div>
-                      ) : (
-                        <div className="max-w-2xl">
-                          <ProjectPreviewFrame project={project} sizes="(min-width: 768px) 672px, 92vw" eager />
                         </div>
                       )}
                       <figcaption className="mt-3 text-caption text-ink-muted">{project.preview.caption}</figcaption>

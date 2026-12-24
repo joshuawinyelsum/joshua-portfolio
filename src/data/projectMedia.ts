@@ -119,6 +119,19 @@ export interface ProjectLive {
  * belong here; a screenshot is never presented as live.
  */
 export const projectLive: Record<string, ProjectLive> = {
+  // Both send X-Frame-Options: DENY and frame-ancestors 'none', so they can
+  // only be shown as screenshots with an Open link until their headers allow
+  // this site to frame them.
+  folium: {
+    url: 'https://folium-mu.vercel.app',
+    embeddable: false,
+    checked: '2026-12-24',
+  },
+  notant: {
+    url: 'https://notant.vercel.app',
+    embeddable: false,
+    checked: '2026-12-24',
+  },
   'coach-prospers-world': {
     url: 'https://coachprospersworld.org',
     embeddable: true,

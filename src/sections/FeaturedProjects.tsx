@@ -30,13 +30,14 @@ export function FeaturedProjects() {
           subtitle="Field data systems, computer vision and the infrastructure between them."
           accent="computer vision"
         />
-        <p className="-mt-6 mb-10 max-w-2xl text-body text-ink-soft md:-mt-8">
-          Three systems I built, each shown with a screen from its current build, captured with demonstration data
-          on 23 December 2026. Open one for the problem, architecture, decisions, limits and evidence.
+        <p className="-mt-6 mb-12 max-w-2xl text-body text-ink-soft md:-mt-8">
+          Three systems I built. Each window shows a screenshot from the project’s current build, captured with
+          demonstration data in December 2026; Open goes to the live deployment where there is one. CFSS runs on
+          staging only.
         </p>
 
-        {/* Three equal cards: CFSS and Folium on the first row, Notant beside an empty cell below. */}
-        <div className="grid gap-6 lg:auto-rows-fr lg:grid-cols-2">
+        {/* Three equal entries: CFSS and Folium on the first row, Notant in the same-sized cell below. */}
+        <div className="grid gap-x-8 gap-y-14 lg:grid-cols-2">
           {featuredProjects.map((project, index) => (
             <ScrollReveal key={project.id} delay={index * 80} className="h-full min-w-0">
               <FeaturedCard project={project} index={index} onOpen={open} />

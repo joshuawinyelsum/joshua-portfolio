@@ -415,8 +415,9 @@ button.surface:focus-visible {
 .window__bar {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
   height: var(--window-bar-height);
-  padding: 0 0.75rem;
+  padding: 0 0.75rem 0 0.875rem;
   border-bottom: 1px solid rgb(var(--rgb-line) / 0.08);
   background: rgb(var(--rgb-surface));
 }
@@ -424,8 +425,7 @@ button.surface:focus-visible {
 .window__controls {
   display: flex;
   flex: none;
-  gap: 0.375rem;
-  width: 3rem;
+  gap: 0.4rem;
 }
 
 /* The controls are static: they identify the window, they are not buttons. */
@@ -447,43 +447,27 @@ button.surface:focus-visible {
   background: var(--window-zoom);
 }
 
-/* The address sits in a shallow notch cut into the bar: part of the chrome,
-   not a button floating on it. */
-.window__centre {
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  align-items: center;
-  min-width: 0;
-  overflow: hidden;
-  /* Matches the controls' width on desktop so the address sits in the true centre. */
-  padding-right: 3rem;
-}
-
-@media (max-width: 640px) {
-  .window__centre {
-    padding-right: 0;
-    margin-left: 0.5rem;
-  }
-}
-
+/* The address field: where the screen comes from. */
 .window__address {
   display: inline-flex;
+  flex: 1 1 auto;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.45rem;
   min-width: 0;
-  max-width: 100%;
   height: var(--window-address-height);
-  padding: 0 0.625rem;
-  border-radius: 5px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-button);
   background: rgb(var(--rgb-sunken));
   color: rgb(var(--rgb-ink-muted));
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1;
-  text-decoration: none;
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+}
+
+.window__address > svg {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 .window__address > span {
@@ -492,33 +476,46 @@ button.surface:focus-visible {
   white-space: nowrap;
 }
 
-.window__address > svg {
+/* "Open": leaves for the real deployment. */
+.window__action {
+  display: inline-flex;
   flex: none;
-  width: 0.625rem;
-  height: 0.625rem;
-  opacity: 0.65;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.75rem;
+  padding: 0 0.375rem;
+  border-radius: 6px;
+  color: rgb(var(--rgb-ink-soft));
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
   transition:
-    opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
-a.window__address:hover {
-  background: rgb(var(--rgb-ink) / 0.07);
+.window__action > svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.window__action:hover {
+  background: rgb(var(--rgb-sunken));
   color: rgb(var(--rgb-ink));
 }
 
-a.window__address:hover > svg {
-  opacity: 1;
-}
-
-a.window__address:focus-visible {
+.window__action:focus-visible {
   outline: 2px solid rgb(var(--rgb-accent));
   outline-offset: 1px;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a.window__address:hover > svg {
-    transform: translate(1px, -1px);
+  .window__action:hover > svg {
+    transform: translate(1.5px, -1.5px);
   }
 }
 
@@ -1419,156 +1416,90 @@ textarea.field__control {
 }
 
 /* ======================================================================
-   Featured Projects: three equal landscape cards. The real screen sits in
-   a flat frame (browser window or phone) beside the project's essentials.
+   Featured Projects: each project in a full-width macOS window, with its
+   name, status, one line and one verified figure underneath. Equal items
+   in a two-column grid; the third sits in the same-sized cell below.
    ====================================================================== */
-.feature-card {
-  display: grid;
-  gap: 1.25rem;
-  height: 100%;
+.work-item {
   min-width: 0;
-  padding: 0.875rem;
-  border: 1px solid rgb(var(--rgb-line) / 0.1);
-  border-radius: 14px;
-  background: rgb(var(--rgb-surface));
-  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.feature-card:hover {
-  border-color: rgb(var(--rgb-line) / 0.22);
+.work-item .window {
+  box-shadow:
+    0 0 0 1px rgb(var(--rgb-line) / 0.1),
+    0 1px 2px rgb(5 5 7 / 0.04),
+    0 18px 36px -26px rgb(5 5 7 / 0.35);
 }
 
-@media (min-width: 640px) {
-  .feature-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 1.5rem;
-  }
-
-  /* The screen panel runs the full height of the card, so the frame sits in
-     a composed panel instead of floating beside a taller column of text. */
-  .feature-card > .feature-card__visual {
-    aspect-ratio: auto;
-    min-height: 14rem;
-  }
-
-  .feature-card > .feature-card__body {
-    align-self: center;
-  }
-}
-
-.feature-card__visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  aspect-ratio: 4 / 3;
-  padding: 5%;
-  overflow: hidden;
-  border-radius: 10px;
-  background: rgb(var(--rgb-sunken));
-}
-
-.feature-card__visual--phone {
-  position: relative;
-  padding: 0;
-}
-
-/* Positioned so the phone fills the panel's height without adding to it:
-   the card's height comes from its text, never from the screenshot. */
-.feature-card__visual--phone .phone-frame {
+/* Says what the visitor is looking at: a screenshot, not the live site. */
+.work-item__badge {
   position: absolute;
-  top: 1.25rem;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.feature-card__visual .window {
-  flex: 1 1 auto;
-  box-shadow: 0 0 0 1px rgb(var(--rgb-line) / 0.1), 0 6px 16px -12px rgb(5 5 7 / 0.3);
-}
-
-.feature-card__visual .phone-frame {
-  flex: none;
-}
-
-.feature-card__visual .phone-frame__screen {
-  height: 100%;
-  width: auto;
-}
-
-.feature-card__body {
-  min-width: 0;
-  padding: 0 0.25rem 0.25rem;
-}
-
-@media (min-width: 640px) {
-  .feature-card__body {
-    padding: 0.25rem 0.5rem 0.25rem 0;
-  }
-}
-
-.feature-card__meta {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  color: rgb(var(--rgb-ink-muted));
-  font-size: var(--text-caption);
-  font-weight: var(--weight-semibold);
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.625rem;
+  border-radius: 6px;
+  background: rgb(5 5 7 / 0.78);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  pointer-events: none;
 }
 
-.feature-card__number {
+.work-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.work-item__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  color: rgb(var(--rgb-ink));
+  font-size: var(--text-title-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
+}
+
+.work-item__number {
   color: rgb(var(--rgb-accent));
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
   letter-spacing: 0;
 }
 
-.feature-card__status {
+.work-item__status {
   flex: none;
   color: rgb(var(--rgb-ink-muted));
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.02em;
+  font-size: 0.75rem;
 }
 
-.feature-card__facts {
-  display: grid;
-  gap: 0.375rem;
-  margin-top: 0.875rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgb(var(--rgb-line) / 0.08);
-  font-size: var(--text-caption);
-  line-height: 1.5;
-}
-
-.feature-card__facts > div {
-  display: grid;
-  grid-template-columns: 4.25rem minmax(0, 1fr);
-  gap: 0.5rem;
-}
-
-.feature-card__facts dt {
-  color: rgb(var(--rgb-ink-muted));
-  font-weight: var(--weight-semibold);
-}
-
-.feature-card__facts dd {
+.work-item__line {
+  margin-top: 0.5rem;
+  max-width: 34rem;
   color: rgb(var(--rgb-ink-soft));
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
 }
 
-.feature-card__facts strong {
+.work-item__meta {
+  margin-top: 0.5rem;
+  color: rgb(var(--rgb-ink-muted));
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.work-item__meta strong {
   color: rgb(var(--rgb-ink));
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
-}
-
-.feature-card__tech {
-  color: rgb(var(--rgb-ink-muted));
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
 }
 
 /* ---- Phone frame: a thin dark bezel, flat, no perspective --------------- */

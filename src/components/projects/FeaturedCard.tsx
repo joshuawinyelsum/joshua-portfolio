@@ -1,14 +1,29 @@
 import type { MouseEvent } from 'react';
 import type { Project } from '../../types';
 import { projectPath } from '../../data/projects';
-import { ProjectPreviewFrame } from './ProjectPreviewFrame';
+import { projectLive } from '../../data/projectMedia';
 import { Button } from '../ui/Button';
+import { LivePreview } from './LivePreview';
+import { MacBrowserFrame } from './MacBrowserFrame';
+import { ScreenImage } from './ScreenImage';
+
+const host = (url: string) => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+};
 
 /**
- * One Featured Projects card: the real screen in its frame beside a number,
- * a category, the name, one or two lines, three technologies and one action.
- * The action is a real link to the project page; with JavaScript it opens
- * the detail drawer in place instead, so the reader keeps their position.
+ * One Featured Projects entry: the project in a full-width macOS window,
+ * then its name and status, one line, one verified figure with the role,
+ * and a way into the detail.
+ *
+ * The window shows the live site where the deployment allows framing; every
+ * project here currently refuses it (X-Frame-Options: DENY), so each shows a
+ * real screenshot from its current build, marked as such, and "Open" in the
+ * bar goes to the live deployment where there is one.
  */
 export function FeaturedCard({
   project,
@@ -21,6 +36,10 @@ export function FeaturedCard({
 }) {
   const page = projectPath(project);
   const titleId = `featured-${project.id}`;
+  const name = project.cardTitle ?? project.title;
+  const screen = project.preview?.screen;
+  const live = projectLive[project.id];
+  const publicUrl = project.liveUrl;
 
   const open = (e: MouseEvent<HTMLElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -28,56 +47,50 @@ export function FeaturedCard({
     onOpen(project, e.currentTarget);
   };
 
-  const name = project.cardTitle ?? project.title;
-
   return (
-    <article className="feature-card" aria-labelledby={titleId}>
-      <div className={`feature-card__visual ${project.preview?.frame === 'phone' ? 'feature-card__visual--phone' : ''}`}>
-        <ProjectPreviewFrame project={project} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw" eager={index === 0} />
+    <article className="work-item" aria-labelledby={titleId}>
+      {screen && (
+        <MacBrowserFrame
+          address={publicUrl ? host(publicUrl) : `${name} · staging only`}
+          href={publicUrl}
+          ratio={screen.width / screen.height}
+        >
+          {live?.embeddable ? (
+            <LivePreview url={live.url} title={name} />
+          ) : (
+            <>
+              <ScreenImage screen={screen} sizes="(min-width: 1024px) 564px, 92vw" eager={index === 0} />
+              <span className="work-item__badge">Screenshot · local demo build</span>
+            </>
+          )}
+        </MacBrowserFrame>
+      )}
+
+      <div className="work-item__head">
+        <h3 id={titleId} className="work-item__name">
+          <span className="work-item__number">{String(index + 1).padStart(2, '0')}</span>
+          {name}
+        </h3>
+        {project.statusLabel && <span className="work-item__status">{project.statusLabel}</span>}
       </div>
 
-      <div className="feature-card__body">
-        <p className="feature-card__meta">
-          <span className="feature-card__number">{String(index + 1).padStart(2, '0')}</span>
-          <span>{project.cardCategory ?? project.category}</span>
-        </p>
+      <p className="work-item__line">{project.cardLine ?? project.summary}</p>
 
-        <div className="mt-2.5 flex items-baseline justify-between gap-3">
-          <h3 id={titleId} className="text-title font-bold text-ink">
-            {name}
-          </h3>
-          {project.statusLabel && <span className="feature-card__status">{project.statusLabel}</span>}
-        </div>
+      <p className="work-item__meta">
+        {project.headline && (
+          <>
+            <strong>{project.headline.value}</strong> {project.headline.label}
+          </>
+        )}
+        {project.headline && project.role && <span aria-hidden="true"> · </span>}
+        {project.role}
+      </p>
 
-        {project.cardProblem && <p className="mt-2 text-small font-medium text-ink">{project.cardProblem}</p>}
-        <p className="mt-1 text-small text-ink-soft">{project.cardLine ?? project.summary}</p>
-
-        <dl className="feature-card__facts">
-          {project.headline && (
-            <div>
-              <dt>Evidence</dt>
-              <dd>
-                <strong>{project.headline.value}</strong> {project.headline.label}
-              </dd>
-            </div>
-          )}
-          {project.role && (
-            <div>
-              <dt>Role</dt>
-              <dd>{project.role}</dd>
-            </div>
-          )}
-        </dl>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          {project.keyTech && <p className="feature-card__tech">{project.keyTech.join(' · ')}</p>}
-          {page && (
-            <Button href={page} onClick={open} variant="primary" size="sm" icon="arrow" aria-haspopup="dialog" aria-label={`View project: ${name}`}>
-              View project
-            </Button>
-          )}
-        </div>
-      </div>
+      {page && (
+        <Button variant="text" href={page} onClick={open} icon="arrow" aria-haspopup="dialog" aria-label={`View project: ${name}`} className="mt-2">
+          View project
+        </Button>
+      )}
     </article>
   );
 }

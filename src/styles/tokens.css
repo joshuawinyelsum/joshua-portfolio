@@ -114,9 +114,9 @@
 
   /* ---- Project browser window ----------------------------------------- */
   --radius-window: 10px;
-  --window-bar-height: 2rem;
-  --window-control-size: 0.5625rem;
-  --window-address-height: 1.25rem;
+  --window-bar-height: 2.75rem;
+  --window-control-size: 0.6875rem;
+  --window-address-height: 1.625rem;
   /* macOS traffic-light controls. */
   --window-close: #ff5f57;
   --window-minimize: #febc2e;

@@ -15,7 +15,7 @@ export function ProjectPreviewFrame({ project, sizes, eager = false }: { project
   return (
     // The screens are captured from local builds with demo data, so the bar
     // says so rather than showing a public address the capture did not come from.
-    <MacBrowserFrame address="local demo build" ratio={screen.width / screen.height}>
+    <MacBrowserFrame address="local demo build · screenshot" ratio={screen.width / screen.height}>
       <ScreenImage screen={screen} sizes={sizes} eager={eager} />
     </MacBrowserFrame>
   );
