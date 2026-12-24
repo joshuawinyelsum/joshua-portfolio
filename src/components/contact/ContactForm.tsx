@@ -1,6 +1,6 @@
 import type { ChangeEvent, FormEvent } from 'react';
 import { useState, useRef, useEffect } from 'react';
-import { CircleCheck, AlertCircle, Loader2 } from 'lucide-react';
+import { CircleCheck, AlertCircle } from 'lucide-react';
 import { contactInfo } from '../../data/social';
 import { Button } from '../ui/Button';
 import { TextAreaField, TextField } from '../ui/FormField';
@@ -204,13 +204,8 @@ export function ContactForm() {
         <Button
           type="submit"
           size="lg"
-          icon={status === 'sending' ? 'none' : 'arrow'}
-          disabled={status === 'sending'}
-          leading={
-            status === 'sending' ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin text-accent" aria-hidden="true" />
-            ) : undefined
-          }
+          icon="arrow"
+          loading={status === 'sending'}
           className="w-full shrink-0 sm:w-auto"
         >
           {status === 'sending' ? 'Sending Message...' : 'Send Message'}
@@ -245,13 +240,9 @@ export function ContactForm() {
                 <span className="font-mono text-ink-soft">{contactInfo.email}</span>.
               </p>
               <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={handleSendAnother}
-                  className="font-mono text-xs font-semibold text-accent underline underline-offset-4 hover:text-ink transition-colors"
-                >
+                <Button variant="text" icon="arrow" onClick={handleSendAnother}>
                   Send another message
-                </button>
+                </Button>
               </div>
             </div>
           </div>

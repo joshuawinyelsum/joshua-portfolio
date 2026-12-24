@@ -1,8 +1,8 @@
 import type { MouseEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
 import type { Project } from '../../types';
 import { projectPath } from '../../data/projects';
 import { ProjectPreviewFrame } from './ProjectPreviewFrame';
+import { Button } from '../ui/Button';
 
 /**
  * One Featured Projects card: the real screen in its frame beside a number,
@@ -22,11 +22,13 @@ export function FeaturedCard({
   const page = projectPath(project);
   const titleId = `featured-${project.id}`;
 
-  const open = (e: MouseEvent<HTMLAnchorElement>) => {
+  const open = (e: MouseEvent<HTMLElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     onOpen(project, e.currentTarget);
   };
+
+  const name = project.cardTitle ?? project.title;
 
   return (
     <article className="feature-card" aria-labelledby={titleId}>
@@ -39,29 +41,42 @@ export function FeaturedCard({
           <span className="feature-card__number">{String(index + 1).padStart(2, '0')}</span>
           <span>{project.cardCategory ?? project.category}</span>
         </p>
-        <h3 id={titleId} className="mt-3 text-title font-bold text-ink">
-          {project.cardTitle ?? project.title}
-        </h3>
-        <p className="mt-2 line-clamp-3 text-small text-ink-soft">{project.cardLine ?? project.summary}</p>
 
-        {project.keyTech && (
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Key technologies">
-            {project.keyTech.map((tech) => (
-              <li key={tech} className="feature-card__tech">
-                {tech}
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="mt-2.5 flex items-baseline justify-between gap-3">
+          <h3 id={titleId} className="text-title font-bold text-ink">
+            {name}
+          </h3>
+          {project.statusLabel && <span className="feature-card__status">{project.statusLabel}</span>}
+        </div>
 
-        {page && (
-          <div className="mt-5">
-            <a href={page} onClick={open} className="control control--primary" aria-haspopup="dialog" aria-label={`View project: ${project.cardTitle ?? project.title}`}>
+        {project.cardProblem && <p className="mt-2 text-small font-medium text-ink">{project.cardProblem}</p>}
+        <p className="mt-1 text-small text-ink-soft">{project.cardLine ?? project.summary}</p>
+
+        <dl className="feature-card__facts">
+          {project.headline && (
+            <div>
+              <dt>Evidence</dt>
+              <dd>
+                <strong>{project.headline.value}</strong> {project.headline.label}
+              </dd>
+            </div>
+          )}
+          {project.role && (
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+            </div>
+          )}
+        </dl>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          {project.keyTech && <p className="feature-card__tech">{project.keyTech.join(' · ')}</p>}
+          {page && (
+            <Button href={page} onClick={open} variant="primary" size="sm" icon="arrow" aria-haspopup="dialog" aria-label={`View project: ${name}`}>
               View project
-              <ArrowRight strokeWidth={2} aria-hidden="true" />
-            </a>
-          </div>
-        )}
+            </Button>
+          )}
+        </div>
       </div>
     </article>
   );

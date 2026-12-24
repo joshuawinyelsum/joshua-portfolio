@@ -43,6 +43,7 @@ export function CV() {
             <span className="inline sm:hidden">Portfolio</span>
           </ArrowLink>
           <Button
+            variant="secondary"
             size="sm"
             onClick={handlePrint}
             title="Print document or save as PDF"

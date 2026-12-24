@@ -90,8 +90,12 @@ export interface Project {
   cardTitle?: string;
   /** Subtle category on the card. */
   cardCategory?: string;
-  /** One or two lines on the card: the problem or purpose. */
+  /** The problem, in one line, on the card. */
+  cardProblem?: string;
+  /** What it does, in one or two lines, on the card. */
   cardLine?: string;
+  /** One verified figure and what it measures, for cards and archive rows. */
+  headline?: { value: string; label: string };
   /** Up to three technologies named on the Featured Projects card. */
   keyTech?: string[];
 }

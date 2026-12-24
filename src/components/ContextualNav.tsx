@@ -52,13 +52,13 @@ export function ContextualNav() {
     >
       <div 
         onClick={() => setExpanded((prev) => !prev)}
-        className={`pointer-events-auto bg-white/90 dark:bg-[#1a1c22]/90 backdrop-blur-xl border border-gray-200/50 dark:border-[#2a2d36] shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] rounded-full overflow-hidden transition-all duration-300 ease-out flex items-center justify-center p-1.5 cursor-pointer ${
+        className={`pointer-events-auto bg-white/90 dark:bg-[#1a1c22]/90 backdrop-blur-xl border border-gray-200/50 dark:border-[#2a2d36] shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] rounded-xl overflow-hidden transition-all duration-300 ease-out flex items-center justify-center p-1.5 cursor-pointer ${
           expanded ? 'w-[calc(100vw-32px)] sm:w-[320px] md:w-[420px] max-w-[420px]' : 'w-auto px-4'
         }`}
       >
         {!expanded ? (
           <div className="flex items-center gap-2 py-1 px-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-gray-900 dark:bg-[#ededeb] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-gray-900 dark:bg-[#ededeb]" />
             <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-900 dark:text-[#ededeb]">{current}</span>
           </div>
         ) : (

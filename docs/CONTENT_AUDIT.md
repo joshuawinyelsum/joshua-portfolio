@@ -90,3 +90,19 @@ development databases; all servers and containers removed afterwards).
 Old device mockup images (Notant e2e captures from before, resized Folium and
 CFSS screens) were removed. The Folium evidence page gallery still shows the
 2 December captures of the public prototype; they are not used on the home page.
+
+## Button system and Featured Projects evidence, 24 December 2026
+
+Card and archive figures (all already verified above; the label says what each measures):
+
+| Project | Figure | Source |
+| --- | --- | --- |
+| CFSS | 608 backend tests passing (9 Nov 2026) | `RELEASE_READINESS.md` |
+| Folium | 0.682 macro-F1, 786 validation photos | `docs/cnn-improvement-next/PHASE_CLOSURE.md` |
+| Notant | 1 in 52,000 synthetic answers misread unflagged | `docs/measurements/engine-2.0.0/omr_heldout.txt` |
+| Coach Prosper's World | 167 security and integration tests | `web/tests/*.test.ts` |
+| AgriChem | 346 quotes verified against source pages | GhanaAgriChem evidence register |
+
+The browser frames on the cards now read "local demo build": the screens were
+captured from local builds, so showing a public address (as the Folium frame did)
+would have been wrong.

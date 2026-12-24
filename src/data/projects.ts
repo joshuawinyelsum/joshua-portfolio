@@ -96,8 +96,10 @@ export const projects: Project[] = [
     },
     cardTitle: 'CFSS',
     cardCategory: 'Field data systems',
-    cardLine: 'Offline surveys and community maps for the DCROP field practicals at UDS.',
-    keyTech: ['Next.js', 'FastAPI', 'Leaflet'],
+    cardProblem: 'Field practical students collect data where there is often no signal.',
+    cardLine: 'Offline surveys and boundary mapping for the DCROP practicals at UDS, synced for review.',
+    headline: { value: '608', label: 'backend tests passing (9 Nov 2026)' },
+    keyTech: ['FastAPI', 'Leaflet', 'IndexedDB'],
     preview: {
       frame: 'browser',
       screen: {
@@ -141,6 +143,7 @@ export const projects: Project[] = [
     isPrivateRepo: true,
     categories: ['Software'],
     role: 'Software & Technology Lead',
+    headline: { value: '167', label: 'security and integration tests' },
   },
   {
     id: 'mastery-os',
@@ -243,7 +246,9 @@ export const projects: Project[] = [
       ],
     },
     cardCategory: 'Document processing',
-    cardLine: 'Marks phone photos of answer sheets; a person settles every doubt.',
+    cardProblem: 'Machine marking usually needs special sheets and scanners.',
+    cardLine: 'Reads answer sheets from phone photos with OpenCV; a person decides every doubt.',
+    headline: { value: '1 in 52,000', label: 'synthetic answers misread unflagged' },
     keyTech: ['OpenCV', 'FastAPI', 'Next.js'],
     preview: {
       frame: 'phone',
@@ -307,6 +312,7 @@ export const projects: Project[] = [
     featured: false,
     categories: ['Data'],
     role: 'Researcher & data engineer',
+    headline: { value: '346', label: 'quotes verified against source pages' },
   },
 ];
 
@@ -379,8 +385,10 @@ export const deployedWork: Project[] = [
       ],
     },
     cardCategory: 'Computer vision',
-    cardLine: 'Tomato-leaf screening from phone photos that says when it is unsure.',
-    keyTech: ['PyTorch', 'FastAPI', 'React'],
+    cardProblem: 'Smallholder farmers rely on informal advice to judge crop disease.',
+    cardLine: 'Tomato-leaf screening with a fine-tuned EfficientNet-B0 that abstains when unsure.',
+    headline: { value: '0.682', label: 'macro-F1, 786 validation photos' },
+    keyTech: ['PyTorch', 'EfficientNet-B0', 'FastAPI'],
     preview: {
       frame: 'browser',
       screen: {

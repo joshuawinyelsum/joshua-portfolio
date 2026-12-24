@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { PROJECT_CATEGORIES, allProjects, featuredProjectIds, projectPath } from '../../data/projects';
 import type { Project, ProjectCategory } from '../../types';
 import { ScrollReveal } from '../ScrollReveal';
+import { Button } from '../ui/Button';
 import { StatusTag } from '../ui/Tag';
 import { ProjectDetailDrawer } from './ProjectDetailDrawer';
 
@@ -75,12 +75,15 @@ export function ProjectCollection() {
         >
           <span className="min-w-0">
             <span className="archive-toggle__title">Explore the Full Project Archive</span>
+            <span className="archive-toggle__lead">
+              Status, evidence and links for all {allProjects.length} projects, the three above included.
+            </span>
             <span className="archive-toggle__sub">{categories.join(' · ')}</span>
           </span>
-          <span className="archive-toggle__side">
-            <span className="archive-toggle__count">{allProjects.length} projects</span>
-            <span className="archive-toggle__arrow" aria-hidden="true">
-              <ChevronDown strokeWidth={2} />
+          <span className="archive-toggle__side" aria-hidden="true">
+            <span className="btn btn--secondary btn--sm archive-toggle__action">
+              <span className="btn__label">{open && !closing ? 'Close' : 'Open'}</span>
+              <ChevronDown className="btn__icon archive-toggle__chevron" strokeWidth={2} />
             </span>
           </span>
         </button>
@@ -123,10 +126,17 @@ export function ProjectCollection() {
                     </p>
                   </div>
 
+                  {project.headline && (
+                    <p className="collection-metric">
+                      <strong>{project.headline.value}</strong>
+                      <span>{project.headline.label}</span>
+                    </p>
+                  )}
+
                   <div className="flex shrink-0 items-center gap-2 sm:pt-0.5">
-                    <button
-                      type="button"
-                      className="control"
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       aria-haspopup="dialog"
                       aria-label={`${project.title}: details`}
                       onClick={(e) => {
@@ -135,24 +145,23 @@ export function ProjectCollection() {
                       }}
                     >
                       Details
-                    </button>
+                    </Button>
                     {page ? (
-                      <Link to={page} className="control" aria-label={`${project.title}: project page`}>
+                      <Button to={page} variant="outline" size="sm" icon="arrow" aria-label={`${project.title}: project page`}>
                         Page
-                        <ArrowRight strokeWidth={2} aria-hidden="true" />
-                      </Link>
+                      </Button>
                     ) : (
                       project.liveUrl && (
-                        <a
+                        <Button
                           href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="control"
+                          external
+                          variant="outline"
+                          size="sm"
+                          icon="diagonal"
                           aria-label={`${project.title}: open the live site in a new tab`}
                         >
                           Site
-                          <ArrowRight className="-rotate-45" strokeWidth={2} aria-hidden="true" />
-                        </a>
+                        </Button>
                       )
                     )}
                   </div>

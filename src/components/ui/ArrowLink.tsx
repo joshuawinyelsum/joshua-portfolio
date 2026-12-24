@@ -17,9 +17,10 @@ interface ArrowLinkProps {
 }
 
 /**
- * The text action from the reference cards ("Read more", "Case Study").
- * Renders a plain span when no destination is given, so it can sit inside a
- * surface that is itself the link.
+ * The text variant of the button system ("Back to home", "Full project
+ * page"): accent text with a directional arrow, the same type, icon size,
+ * hover movement and focus ring as Button. Renders a plain span when no
+ * destination is given, so it can sit inside a surface that is itself the link.
  */
 export function ArrowLink({
   children,
@@ -33,23 +34,24 @@ export function ArrowLink({
   ...aria
 }: ArrowLinkProps) {
   const classes = [
-    'arrow-link',
-    onInverse ? 'arrow-link--on-inverse' : '',
-    back ? 'arrow-link--back' : '',
+    'btn btn--text',
+    onInverse ? 'btn--on-inverse' : '',
+    back ? 'btn--back' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const arrow = <ArrowRight strokeWidth={1.75} aria-hidden="true" />;
+  const arrow = <ArrowRight className="btn__icon btn__icon--arrow" strokeWidth={2} aria-hidden="true" />;
+  const label = <span className="btn__label">{children}</span>;
   const content = back ? (
     <>
       {arrow}
-      {children}
+      {label}
     </>
   ) : (
     <>
-      {children}
+      {label}
       {arrow}
     </>
   );

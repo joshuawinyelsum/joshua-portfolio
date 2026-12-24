@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import type { Project } from '../../types';
+import { Button } from '../ui/Button';
 import { ProjectDetailBody } from './ProjectDetailBody';
 
 const FOCUSABLE =
@@ -83,15 +84,9 @@ export function ProjectDetailDrawer({ project, onClose }: { project: Project | n
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line/10 bg-canvas/95 px-6 py-3 backdrop-blur-md">
           <p className="text-small font-semibold text-ink">Project details</p>
-          <button
-            type="button"
-            data-drawer-close
-            onClick={onClose}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line/15 bg-surface text-ink transition-colors duration-fast hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            aria-label={`Close ${project.title} details`}
-          >
-            <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-          </button>
+          <Button variant="icon" data-drawer-close onClick={onClose} aria-label={`Close ${project.title} details`}>
+            <X strokeWidth={1.75} aria-hidden="true" />
+          </Button>
         </div>
         <div className="px-6 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] pt-7 sm:px-8">
           <ProjectDetailBody project={project} headingId="drawer-project-title" onNavigate={onClose} />

@@ -20,13 +20,14 @@ export function DownloadCertificate({ pdfUrl, title }: DownloadCertificateProps)
   return (
     <Button
       href={pdfUrl}
+      variant="secondary"
       size="sm"
       external={!local}
       download={local ? `${title.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '')}.pdf` : undefined}
       leading={<Download className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
       aria-label={`Download the ${title} certificate as a PDF`}
     >
-      Download PDF
+      PDF
     </Button>
   );
 }

@@ -1,32 +1,47 @@
-import type { MouseEventHandler, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, MouseEventHandler, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Loader2 } from 'lucide-react';
 
 /**
- * The canonical button. Every button on the site is this component.
+ * The one button of the site. Every button and button-like link is this
+ * component (ArrowLink is its text variant).
  *
- * Construction (see docs/DESIGN_REFERENCE_AUDIT.md, "bottom 1"):
- * a rounded-rectangle face with two separate backing sheets behind it,
- * lavender rising at the top-left and cream at the top-right. Geometry,
- * shadows and motion all come from the tokens consumed by `.btn`.
+ * A compact rectangle with a single radius, a thin border and a restrained
+ * background; variants change only colour and weight, never shape. Hover
+ * shifts the border and background and nudges a directional icon; pressing
+ * darkens the background; focus shows the accent ring. Geometry and colour
+ * come from the button tokens in tokens.css, consumed by `.btn`.
+ *
+ *   primary    the main action in a group (filled)
+ *   secondary  supporting actions (surface + border)
+ *   outline    quieter actions on busy surfaces (border only)
+ *   text       inline actions and links (accent text + arrow)
+ *   icon       square utility controls (close, theme, menu, previous/next)
  */
 
-export type ButtonVariant = 'primary' | 'secondary' | 'icon';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'icon';
 export type ButtonSize = 'sm' | 'md' | 'lg';
-export type ButtonIcon = 'arrow' | 'diagonal' | 'none';
+export type ButtonIcon = 'arrow' | 'diagonal' | 'down' | 'none';
 
-interface ButtonProps {
+type PassThrough = Pick<
+  AnchorHTMLAttributes<HTMLElement>,
+  'title' | 'aria-label' | 'aria-expanded' | 'aria-controls' | 'aria-haspopup' | 'aria-pressed' | 'aria-describedby'
+> & { [key: `data-${string}`]: string | boolean | undefined };
+
+interface ButtonProps extends PassThrough {
   children: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Trailing arrow. `arrow` for in-page actions, `diagonal` for leaving the page. */
+  /** Trailing icon. `arrow` for in-page actions, `diagonal` for leaving the site, `down` for downloads and disclosures. */
   icon?: ButtonIcon;
-  /** Optional leading glyph (kept to functional icons such as print). */
+  /** Optional leading glyph (functional icons such as print or download). */
   leading?: ReactNode;
   /** Fill the width of the container. */
   block?: boolean;
-  /** Push label and arrow to opposite edges, as in the reference. */
+  /** Push label and icon to opposite edges. */
   spread?: boolean;
+  /** Shows a spinner, sets aria-busy and blocks further presses. */
+  loading?: boolean;
   className?: string;
   /** Internal route. Renders a router link. */
   to?: string;
@@ -38,11 +53,13 @@ interface ButtonProps {
   onClick?: MouseEventHandler<HTMLElement>;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  'aria-expanded'?: boolean;
-  'aria-controls'?: string;
 }
+
+const trailing: Record<Exclude<ButtonIcon, 'none'>, ReactNode> = {
+  arrow: <ArrowRight className="btn__icon btn__icon--arrow" strokeWidth={2} aria-hidden="true" />,
+  diagonal: <ArrowUpRight className="btn__icon btn__icon--diagonal" strokeWidth={2} aria-hidden="true" />,
+  down: <ChevronDown className="btn__icon" strokeWidth={2} aria-hidden="true" />,
+};
 
 export function Button({
   children,
@@ -52,6 +69,7 @@ export function Button({
   leading,
   block = false,
   spread = false,
+  loading = false,
   className = '',
   to,
   href,
@@ -60,7 +78,7 @@ export function Button({
   onClick,
   type = 'button',
   disabled = false,
-  ...aria
+  ...rest
 }: ButtonProps) {
   const classes = [
     'btn',
@@ -73,30 +91,20 @@ export function Button({
     .filter(Boolean)
     .join(' ');
 
-  const content = (
-    <>
-      {variant !== 'icon' && (
-        <>
-          <span className="btn__layer btn__layer--lavender" aria-hidden="true" />
-          <span className="btn__layer btn__layer--cream" aria-hidden="true" />
-        </>
-      )}
-      <span className="btn__face">
-        {leading}
-        {variant === 'icon' ? children : <span>{children}</span>}
-        {icon === 'arrow' && (
-          <ArrowRight className="btn__icon btn__icon--arrow" strokeWidth={1.75} aria-hidden="true" />
-        )}
-        {icon === 'diagonal' && (
-          <ArrowUpRight className="btn__icon btn__icon--diagonal" strokeWidth={1.75} aria-hidden="true" />
-        )}
-      </span>
-    </>
-  );
+  const content =
+    variant === 'icon' ? (
+      children
+    ) : (
+      <>
+        {loading ? <Loader2 className="btn__icon btn__spinner" strokeWidth={2} aria-hidden="true" /> : leading}
+        <span className="btn__label">{children}</span>
+        {!loading && icon !== 'none' && trailing[icon]}
+      </>
+    );
 
   if (to) {
     return (
-      <Link to={to} className={classes} onClick={onClick} {...aria}>
+      <Link to={to} className={classes} onClick={onClick} {...rest}>
         {content}
       </Link>
     );
@@ -110,7 +118,7 @@ export function Button({
         onClick={onClick}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         {...(download ? { download } : {})}
-        {...aria}
+        {...rest}
       >
         {content}
       </a>
@@ -118,7 +126,14 @@ export function Button({
   }
 
   return (
-    <button type={type} className={classes} onClick={onClick} disabled={disabled} {...aria}>
+    <button
+      type={type}
+      className={classes}
+      onClick={onClick}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
       {content}
     </button>
   );

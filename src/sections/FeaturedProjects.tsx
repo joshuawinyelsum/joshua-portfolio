@@ -30,6 +30,10 @@ export function FeaturedProjects() {
           subtitle="Field data systems, computer vision and the infrastructure between them."
           accent="computer vision"
         />
+        <p className="-mt-6 mb-10 max-w-2xl text-body text-ink-soft md:-mt-8">
+          Three systems I built, each shown with a screen from its current build, captured with demonstration data
+          on 23 December 2026. Open one for the problem, architecture, decisions, limits and evidence.
+        </p>
 
         {/* Three equal cards: CFSS and Folium on the first row, Notant beside an empty cell below. */}
         <div className="grid gap-6 lg:auto-rows-fr lg:grid-cols-2">

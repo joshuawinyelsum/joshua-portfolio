@@ -66,11 +66,11 @@ export function CertificateCard({ credential, onView }: CertificateCardProps) {
         </p>
       )}
 
-      <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-6">
+      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
         {pdfUrl && <DownloadCertificate pdfUrl={pdfUrl} title={credential.title} />}
-        {image && <ArrowLink onClick={onView}>View certificate</ArrowLink>}
+        {image && <ArrowLink onClick={onView} className="min-h-9">View certificate</ArrowLink>}
         {verifyUrl && (
-          <ArrowLink href={verifyUrl} external>
+          <ArrowLink href={verifyUrl} external className="min-h-9">
             Verify
           </ArrowLink>
         )}

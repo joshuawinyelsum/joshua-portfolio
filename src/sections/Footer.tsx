@@ -1,3 +1,5 @@
+import { ArrowUp } from 'lucide-react';
+import { Button } from '../components/ui/Button';
 export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -20,22 +22,14 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-3">
-            <button
+            <Button
+              variant="text"
               onClick={scrollToTop}
-              className="group text-[11px] font-medium text-gray-400 dark:text-neutral-400 hover:text-white dark:hover:text-[#ededeb] transition-colors duration-300 flex items-center gap-1.5"
-              aria-label="Back to top"
+              className="btn--on-inverse"
+              leading={<ArrowUp className="btn__icon" strokeWidth={2} aria-hidden="true" />}
             >
               Back to top
-              <svg
-                className="w-3 h-3 transition-transform duration-300 group-hover:-translate-y-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7" />
-              </svg>
-            </button>
+            </Button>
             <p className="text-[11px] text-gray-600 dark:text-neutral-500">
               © {new Date().getFullYear()} Joshua Winyelsum
             </p>
